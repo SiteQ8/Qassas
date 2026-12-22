@@ -296,7 +296,16 @@ function labShell(id, body) {
     <p class="measure">${esc(L(l.intro))}</p>
     <div class="console">${body}</div>
     <p class="fine">${t('labs.private')}</p>
+    ${labQuestions(l)}
   </section>`;
+}
+
+// The questions of the case that a lab answers, each a way back to its box.
+function labQuestions(l) {
+  const all = S.data.case.questions;
+  const mine = all.filter((q) => (l.questions || []).includes(q.id));
+  return mine.length ? `<h2>${t('labs.questions')}</h2>
+    <ol class="asks">${mine.map((q) => `<li value="${all.indexOf(q) + 1}">${link('#/case/' + q.id, esc(L(q)))}</li>`).join('')}</ol>` : '';
 }
 
 function dropZone(id, accept = '') {
@@ -525,8 +534,10 @@ function strip(events) {
     <figcaption>${t('tl.strip')}</figcaption></figure>`;
 }
 
-function caseBody(compact) {
+function caseBody(compact, focus) {
   const c = S.data.case;
+  const labFor = (q) => S.data.labs.find((l) => (l.questions || []).includes(q.id));
+  const labLink = (l) => (l ? link('#/labs/' + l.id, t('case.lab', { lab: esc(L(l.title)) })) : '');
   return `${compact ? '' : `<div class="brief">${c.brief.map((p) => `<p>${esc(L(p))}</p>`).join('')}<p class="fine">${esc(L(c.synthetic))}</p></div>`}
     <div class="row"><a class="btn primary" href="labs/case-01.zip" download>${icon('file')}<span>${t('case.download', { mb: c.zipMB })}</span></a>
     <span class="fine" dir="ltr">SHA-256 ${esc(c.zipSha256.slice(0, 16))}...</span></div>
@@ -534,11 +545,11 @@ function caseBody(compact) {
     <table class="ledger"><tbody>${c.evidence.map((e) => `<tr><th scope="row" dir="ltr">${esc(e.path)}</th><td>${esc(L(e))}</td></tr>`).join('')}</tbody></table>
     <h2>${t('case.questions')}</h2>
     <form class="answers" id="answers">
-      ${c.questions.map((q, i) => `<div class="qa" data-id="${q.id}">
+      ${c.questions.map((q, i) => `<div class="qa${q.id === focus ? ' focus' : ''}" data-id="${q.id}">
         <label for="a-${q.id}"><span class="n">${i + 1}</span>${esc(L(q))}</label>
         <input id="a-${q.id}" name="${q.id}" autocomplete="off" dir="auto">
         <span class="mark" aria-live="polite"></span>
-        <details><summary>${t('case.hint')}</summary><code dir="ltr">${command(q.command)}</code></details>
+        <details><summary>${t('case.hint')}</summary><code dir="ltr">${command(q.command)}</code>${labLink(labFor(q))}</details>
       </div>`).join('')}
       <div class="row"><button class="btn primary" type="submit">${t('case.check')}</button><output id="score" aria-live="polite"></output></div>
     </form>`;
@@ -548,22 +559,22 @@ function bindCase(root) {
   const form = root.querySelector('#answers');
   const saved = JSON.parse(store.get('qassas.case01') || '{}');
   form.querySelectorAll('input').forEach((i) => { if (saved[i.name]) i.value = saved[i.name]; });
+  // Kept as it is typed, so going to a lab and back loses nothing.
+  form.addEventListener('input', () => store.set('qassas.case01', JSON.stringify(Object.fromEntries(new FormData(form)))));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     let score = 0;
-    const keep = {};
     for (const q of S.data.case.questions) {
       const box = form.querySelector(`[data-id="${q.id}"]`);
       const val = box.querySelector('input').value;
-      keep[q.id] = val;
       const mark = box.querySelector('.mark');
-      if (!val.trim()) { mark.textContent = ''; box.className = 'qa'; continue; }
+      if (!val.trim()) { mark.textContent = ''; box.classList.remove('right', 'wrong'); continue; }
       const ok = q.answer_sha256.includes(await core.answerHash(S.data.case.id, q.id, val));
       if (ok) score++;
-      box.className = 'qa ' + (ok ? 'right' : 'wrong');
+      box.classList.toggle('right', ok);
+      box.classList.toggle('wrong', !ok);
       mark.textContent = ok ? t('quiz.right') : t('quiz.wrong');
     }
-    store.set('qassas.case01', JSON.stringify(keep));
     form.querySelector('#score').textContent = t('case.score', { n: num(score), of: num(S.data.case.questions.length) });
   });
 }
@@ -574,10 +585,10 @@ function labView(id) {
   return { html: labShell(id, lab.body()), bind: lab.bind };
 }
 
-function caseView() {
+function caseView(focus) {
   const c = S.data.case;
   return {
-    html: `<section class="wrap page lab"><p class="crumbs" dir="ltr">${esc(c.ref)}</p><h1>${esc(L(c.title))}</h1><div class="console">${caseBody(false)}</div></section>`,
+    html: `<section class="wrap page lab"><p class="crumbs" dir="ltr">${esc(c.ref)}</p><h1>${esc(L(c.title))}</h1><div class="console">${caseBody(false, focus)}</div></section>`,
     bind: bindCase,
   };
 }
@@ -666,7 +677,7 @@ function render() {
   else if (a === 'learn') { html = learn(); title = t('learn.title'); }
   else if (a === 'labs' && b) { const v = labView(b); if (v) { html = v.html; bind = v.bind; title = L(byId(S.data.labs, b).title); } else html = notFound(); }
   else if (a === 'labs') { html = labs(); title = t('labs.title'); }
-  else if (a === 'case') { const v = caseView(); html = v.html; bind = v.bind; title = L(S.data.case.title); }
+  else if (a === 'case') { const v = caseView(b); html = v.html; bind = v.bind; title = L(S.data.case.title); }
   else if (a === 'watch') { html = watch(); title = t('watch.title'); }
   else if (a === 'law') { html = law(b, c); title = t('law.title'); }
   else if (a === 'tools') { html = tools(b); title = t('tools.title'); }
@@ -682,7 +693,9 @@ function render() {
   if (focus) focus.scrollIntoView({ block: 'center' });
   else window.scrollTo(0, 0);
   const h1 = app.querySelector('h1');
-  if (h1 && S.focusOnRender) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+  const box = focus && focus.querySelector('input');
+  if (box) box.focus({ preventScroll: true });
+  else if (h1 && S.focusOnRender) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
   S.focusOnRender = true;
 }
 

@@ -78,6 +78,7 @@
  "labs.col.do": {"en": "What you do", "ar": "ما تفعله فيه"},
  "labs.col.module": {"en": "Module", "ar": "الوحدة"},
  "labs.private": {"en": "Files you open in the labs stay in your browser and are never uploaded.", "ar": "تبقى الملفات التي تفتحها في المختبرات داخل متصفحك، ولا ترفع إلى أي مكان."},
+ "labs.questions": {"en": "Questions of the case that this lab answers", "ar": "أسئلة القضية التي يجيب عنها هذا المختبر"},
  "lab.choose": {"en": "Choose a file", "ar": "اختر ملفا"},
  "lab.drop": {"en": "or drop it here", "ar": "أو أفلته هنا"},
  "lab.samples": {"en": "Case samples", "ar": "عينات من القضية"},
@@ -147,6 +148,7 @@
  "case.evidence": {"en": "Evidence", "ar": "الأدلة"},
  "case.questions": {"en": "Questions", "ar": "الأسئلة"},
  "case.hint": {"en": "Hint", "ar": "تلميح"},
+ "case.lab": {"en": "Or open the lab “{lab}”", "ar": "أو افتح مختبر «{lab}»"},
  "case.check": {"en": "Check my answers", "ar": "تحقق من إجاباتي"},
  "case.score": {"en": "Score {n} of {of}", "ar": "النتيجة {n} من {of}"},
 

@@ -8,6 +8,8 @@
 - Phones: commands break between words, photo details are stacked and the case timeline is drawn for a narrow screen.
   In Arabic lines document numbers, bytes and signs keep their order.
 - An About page that says what Qassas adds to the book Cybersecurity in the Gulf, a note on the first visit and a tour.
+- The hint of a question also opens the lab that answers it, and each lab lists the questions it answers, so the case
+  can be worked on a phone. An answer is kept as it is typed.
 
 ## 1.0.0 (2026-10-11)
 

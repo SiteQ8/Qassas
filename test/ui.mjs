@@ -164,6 +164,23 @@ await page.click('#answers button[type="submit"]');
 await page.waitForFunction(() => document.querySelector('#score').textContent.includes('11'));
 ok(true, 'a wrong answer is marked wrong');
 
+// From a question to the lab that answers it and back to its box, with what was typed still there.
+for (const lab of bundle.labs.filter((l) => l.questions)) {
+  for (const id of lab.questions) {
+    await page.goto(`${base}/?lang=ar#/case/${id}`, { waitUntil: 'networkidle' });
+    ok((await page.evaluate(() => document.activeElement.id)) === `a-${id}`, `the box of ${id} is ready to type in`);
+    await page.fill(`#a-${id}`, `typed ${id}`);
+    await page.click(`.qa[data-id="${id}"] summary`);
+    await page.click(`.qa[data-id="${id}"] details a`);
+    await page.waitForSelector('.asks');
+    ok(page.url().endsWith('#/labs/' + lab.id), `the hint of ${id} leads to the lab ${lab.id}`);
+    await page.click(`.asks a[href="#/case/${id}"]`);
+    await page.waitForSelector('#answers');
+    ok((await page.inputValue(`#a-${id}`)) === `typed ${id}`, `what was typed for ${id} is kept`);
+  }
+}
+await page.evaluate(() => localStorage.removeItem('qassas.case01'));
+
 await page.goto(`${base}/?lang=en#/learn/acquisition`, { waitUntil: 'networkidle' });
 const q = bundle.modules.find((m) => m.id === 'acquisition').quiz[0];
 await page.check(`input[name="acquisition-0"][value="${q.answer}"]`);

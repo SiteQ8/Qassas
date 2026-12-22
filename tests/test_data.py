@@ -104,6 +104,12 @@ class CurriculumTests(unittest.TestCase):
         for lab in site("site")["labs"]:
             self.assertEqual(mods[lab["module"]]["lab"], lab["id"])
 
+    def test_labs_answer_questions_of_the_case_and_no_two_the_same(self):
+        asked = {q["id"] for q in load_data("case-01")["questions"]}
+        claimed = [q for lab in site("site")["labs"] for q in lab.get("questions", [])]
+        self.assertTrue(set(claimed) <= asked, claimed)
+        self.assertEqual(len(claimed), len(set(claimed)))
+
     def test_commands_are_real(self):
         from qassas.cli import build_parser
         commands = {a.dest: a for a in build_parser()._subparsers._group_actions}["cmd"].choices

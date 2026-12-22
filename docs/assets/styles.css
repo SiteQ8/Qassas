@@ -391,6 +391,9 @@ textarea:focus, input:focus { outline: 2px solid var(--dawn); outline-offset: 1p
 .qa details { grid-area: 2 / 1; font-size: 0.88rem; color: var(--ink-2); }
 .qa summary { cursor: pointer; }
 .qa code { display: block; }
+.qa.focus { margin-inline: -14px; padding-inline: 14px; background: color-mix(in srgb, var(--dawn) 10%, transparent); }
+.asks { padding-inline-start: 2.2em; display: grid; gap: 8px; }
+.asks li::marker { font: 600 0.85rem var(--mono); color: var(--dawn-ink); }
 @media (max-width: 720px) {
   .qa { grid-template-columns: 1fr; }
   .qa .mark, .qa details { grid-area: auto; }
