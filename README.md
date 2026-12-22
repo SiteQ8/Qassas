@@ -76,7 +76,7 @@ manifest, full case examination, glossary, law and lessons. Every path is confin
 
 ## The course
 
-| | Module | | Module |
+| No. | Module | No. | Module |
 |---|---|---|---|
 | 1 | Reading the trace | 9 | Logs and logins |
 | 2 | The law in Kuwait and the Gulf | 10 | Memory forensics |
