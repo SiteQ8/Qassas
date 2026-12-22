@@ -7,7 +7,7 @@
 </p>
 <!-- /logo -->
 
-# Qassas (قصاص)
+# Qassas | قصاص
 
 Qassas is a course in digital forensics and incident response for Kuwait and the Gulf, in Arabic and English, with
 labs that run in the browser, a practice case and a toolkit in Python. It is named after the *qassas al-athar*, the
@@ -46,7 +46,7 @@ It also runs from a clone without installing: `python3 -m qassas --help`.
 |---|---|
 | `qassas hash FILE...` | MD5, SHA-1 and SHA-256 in one pass |
 | `qassas manifest create\|verify` | Hash every evidence file and check nothing changed, also as `sha256sum -c` |
-| `qassas custody add\|show\|verify LOG` | A hash chained chain of custody log that names the exact entry someone edited |
+| `qassas custody add\|show\|verify LOG` | A hash-chained custody log that names the exact entry someone edited |
 | `qassas identify PATH` | Identify files by content and flag names that lie about their type |
 | `qassas carve IMAGE [OUT]` | Carve JPEG, PNG, GIF, PDF and ZIP from raw data, walking JPEG markers so thumbnails do not cut photos |
 | `qassas meta FILE...` | EXIF with GPS and the nearest Kuwaiti area, PNG text, PDF info and revisions, Office properties |
@@ -63,7 +63,7 @@ It also runs from a clone without installing: `python3 -m qassas --help`.
 
 ### MCP server
 
-Fourteen read only tools: identify, hash, metadata, strings, browser history, shortcuts, logs, pcap, custody,
+Fourteen read-only tools: identify, hash, metadata, strings, browser history, shortcuts, logs, pcap, custody,
 manifest, full case examination, glossary, law and lessons. Every path is confined to `--root`.
 
 ```json
@@ -90,7 +90,7 @@ manifest, full case examination, glossary, law and lessons. Every path is confin
 ## How it is built
 
 ```
-qassas/            the toolkit, with its data: lessons, glossary, law, tools, signatures, the case
+qassas/            the toolkit and its data: lessons, glossary, law, tools, signatures, case
 site/              site text and lab definitions
 docs/              the website served by GitHub Pages
 scripts/           build_site.py, check_lang.py, preflight.py
@@ -99,7 +99,7 @@ tests/, test/      Python tests, browser parity tests and the browser test suite
 ```
 
 The project's rules are written as tests: every text exists in both languages, every number in English is in the Arabic
-too, an Arabic period only closes a sentence, there are no long dashes, built files match their sources byte for byte,
+too, an Arabic full stop only closes a sentence, built files match their sources byte for byte,
 the practice case comes out the same every time, the browser and Python give the same hashes and answers, and every
 page opens in both languages on a phone and a desk without errors.
 
@@ -126,7 +126,7 @@ python3 scripts/preflight.py
 
 - **خمس عشرة وحدة** في نحو 38 ساعة، من المبادئ الأولى إلى تقرير الخبير، وفي كل وحدة درس وخطوات وأخطاء شائعة وملاحظة عن القانون الكويتي واختبار قصير
 - **قضية تدريبية** على أدلة مصطنعة، فيها رسالة تصيد ومناقصة مسربة وصباح كامل من السجلات والاختصارات وسجل التصفح وحركة الشبكة، ومعها اثنا عشر سؤالا تصحح إجاباتها بالبصمات
-- **ستة مختبرات في المتصفح** للبصمات وتواقيع الملفات وبيانات الصور مع أقرب منطقة كويتية، وفيها سجل حيازة تستطيع كسره والخط الزمني للقضية والتحقق من إجاباتها
+- **ستة مختبرات في المتصفح** للبصمات وتواقيع الملفات وبيانات الصور مع أقرب منطقة كويتية، وفيها سجل حيازة تعبث به فترى كيف ينكشف العبث، والخط الزمني للقضية والتحقق من إجاباتها
 - **مجموعة أدوات** بلغة Python لا تحتاج إلى حزم أخرى وتنفذ ما يعلمه الموقع، ومعها **خادم MCP** تستخدم به المساعدات الذكية الأدوات نفسها للقراءة فقط
 - **سجل قانوني** فيه 35 قانونا وحكما ومعيارا في الكويت ودول الخليج العربي والهيئات الدولية، ولكل منها رابط إلى مصدره
 - **فيديو تعريفي** بالعربية والإنجليزية مع ترجمة نصية
