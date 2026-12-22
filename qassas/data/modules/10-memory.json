@@ -30,7 +30,7 @@
   {"en": "Trusting the process list the live system shows, which a rootkit can hide entries from.",
    "ar": "الثقة بقائمة العمليات التي يعرضها النظام الحي، مع أن أداة التخفي (Rootkit) قد تحجب منها عمليات."}
  ],
- "kuwait": {"en": "Kuwait's national center can direct response teams during major incidents, so agree in advance who captures memory and how it is handed over.",
+ "kuwait": {"en": "Kuwait's national cybersecurity centre can direct response teams during major incidents, so agree in advance who captures memory and how it is handed over.",
             "ar": "يستطيع المركز الوطني للأمن السيبراني في الكويت توجيه فرق الاستجابة في الحوادث الكبرى، لذلك اتفقوا مسبقا على من يلتقط الذاكرة وكيف تسلم."},
  "law_refs": ["kw-ncsc-decree-37-2022", "intl-nist-sp800-86-101r1"],
  "tools": ["volatility3", "avml", "winpmem", "lime"],

@@ -28,10 +28,10 @@
   {"en": "Assuming every log is in UTC, which misplaces Kuwaiti events by three hours.",
    "ar": "الظن أن كل السجلات بتوقيت UTC، وهذا يزيح أحداث الكويت ثلاث ساعات."},
   {"en": "Looking only at failures and missing the quiet success that came later.",
-   "ar": "النظر إلى المحاولات الفاشلة وحدها، فيفوتك الدخول الناجح الهادئ الذي جاء بعدها."}
+   "ar": "النظر إلى المحاولات الفاشلة وحدها، فيفوتك الدخول الناجح الذي جاء بعدها في هدوء."}
  ],
  "kuwait": {"en": "Saudi Arabia's essential controls set minimum log retention and Kuwait's national baseline raises logging duties, and both decide how far back an investigation can see.",
-            "ar": "تحدد الضوابط الأساسية في السعودية حدا أدنى لمدة حفظ السجلات، وترفع الضوابط الوطنية في الكويت واجبات التسجيل، وكلاهما يحدد المدى الذي يبلغه التحقيق في الماضي."},
+            "ar": "تحدد الضوابط الأساسية في السعودية حدا أدنى لمدة حفظ السجلات، وتزيد الضوابط الوطنية في الكويت متطلبات التسجيل، وكلاهما يحدد المدى الذي يبلغه التحقيق في الماضي."},
  "law_refs": ["sa-nca-ecc-2-2024", "kw-ncsc-nbcc-2026", "kw-law-63-2015"],
  "tools": ["chainsaw", "hayabusa", "sigma", "timesketch"],
  "terms": ["event-log", "brute-force", "utc"],

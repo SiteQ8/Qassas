@@ -118,7 +118,7 @@ python3 scripts/preflight.py
 
 ## العربية
 
-قصاص دورة في التحقيق الرقمي والاستجابة للحوادث للكويت والخليج العربي، بالعربية والإنجليزية، ومعها مختبرات تعمل في المتصفح وقضية تدريبية ومجموعة أدوات بلغة Python.
+قصاص دورة في التحقيق الرقمي والاستجابة للحوادث، مكتوبة للكويت والخليج العربي بالعربية والإنجليزية، ومعها مختبرات تعمل في المتصفح وقضية تدريبية ومجموعة أدوات بلغة Python.
 
 واسمه من قصاصي الأثر في الكويت والجزيرة العربية، الذين كانوا يقرؤون أثر القدم الواحدة فيعرفون من مر وبأي سرعة ومنذ متى.
 
@@ -133,13 +133,17 @@ python3 scripts/preflight.py
 
 ### التشغيل
 
+</div>
+
 ```sh
 pipx install git+https://github.com/SiteQ8/Qassas
 qassas lab make --out qassas-case-01
 qassas report qassas-case-01 --lang ar --out report-ar.md
 ```
 
-كل الأدلة مصطنعة، فالأشخاص والشركات والنطاقات مختلقة، وتنتهي النطاقات بـ `.example` وعناوين IP من المجموعات المخصصة للتوثيق.
+<div dir="rtl">
+
+كل الأدلة مصطنعة، فالأشخاص والشركات والنطاقات مختلقة، والنطاقات كلها على الامتداد <code dir="ltr">.example</code> وعناوين IP من المجموعات المخصصة للتوثيق.
 
 والسجل القانوني مادة تعليمية وليس استشارة قانونية، فراجع الجريدة الرسمية قبل الاعتماد على أي نص.
 
@@ -152,10 +156,10 @@ qassas report qassas-case-01 --lang ar --out report-ar.md
 
 Qassas is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a law or a reporting deadline changes in a Gulf state, the register is corrected first, with its source, and the book is then checked against it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Each law and reporting deadline in the Qassas register carries its source, so when one changes in a Gulf state the book is corrected from the new text. It adds:
 
 - A register of 35 laws, rulings and standards on digital evidence and breach reporting, each with its source (chapter 4, Laws, Regulations, and Standards)
-- A hash chained custody log the reader can break, to see how an edit gives itself away (chapter 7, Cryptography and Trust Infrastructure)
+- A hash-chained custody log the reader can break, to see how an edit gives itself away (chapter 7, Cryptography and Trust Infrastructure)
 - A full case on synthetic evidence for the reader to solve step by step, from the phishing email to the report (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 
 The [About page](https://qassas.3li.info/about/en/) shows where each of these lands in the book.
@@ -168,13 +172,13 @@ The [About page](https://qassas.3li.info/about/en/) shows where each of these la
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-قصاص دورة في التحقيق الرقمي للطلاب والمحللين الجدد وفرق التقنية في الكويت والخليج العربي، ومعها مختبرات وقضية تدريبية ومجموعة أدوات.
+قصاص دورة في التحقيق الرقمي للطلاب والمحللين الجدد وفرق التقنية في الكويت والخليج العربي، فيها مختبرات وقضية تدريبية ومجموعة أدوات.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يتغير قانون أو مهلة إبلاغ في دولة خليجية يعدل السجل أولا ومعه المصدر، ثم يراجع عليه الكتاب.
+لكل قانون ومهلة إبلاغ في سجل قصاص مصدره، فإذا تغير شيء منها في دولة خليجية عدلت فقرات الكتاب على النص الجديد.
 
 - سجل فيه 35 قانونا وحكما ومعيارا عن الدليل الرقمي والإبلاغ عن الاختراق، ولكل منها مصدره (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 - سجل حيازة مسلسل بالبصمات يكسره القارئ بنفسه ليرى كيف ينكشف التعديل (الفصل 5، التشفير)

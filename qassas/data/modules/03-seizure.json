@@ -12,9 +12,9 @@
   {"en": "The first responder's job is to stop the scene from changing: keep people away from the devices, photograph screens and cables, and note what is on and what is off.",
    "ar": "مهمة المستجيب الأول أن يمنع الموقع من التغير، فيبعد الناس عن الأجهزة، ويصور الشاشات والكابلات، ويكتب ما يعمل من الأجهزة وما هو مطفأ."},
   {"en": "Collect in order of volatility. Memory and live network connections vanish at power off, so if a machine is running and the case needs them, capture them before anything else.",
-   "ar": "واجمع الأدلة حسب ترتيب سرعة الزوال، لأن الذاكرة واتصالات الشبكة الحية تختفي عند الإطفاء، فإن كان الجهاز يعمل واحتاجت إليها القضية فالتقطها قبل أي شيء آخر."},
+   "ar": "واجمع الأدلة بحسب ترتيب سرعة الزوال، لأن الذاكرة واتصالات الشبكة الحية تختفي عند الإطفاء، فإن كان الجهاز يعمل واحتاجت إليها القضية فالتقطها قبل أي شيء آخر."},
   {"en": "A running machine with full disk encryption may be unreadable once powered off, so check for encryption before you pull the plug.",
-   "ar": "وقد يستحيل على أحد أن يقرأ الجهاز المشفر بالكامل بعد إطفائه، لذلك تحقق من التشفير قبل فصل التيار."},
+   "ar": "وقد تستحيل قراءة الجهاز المشفر بالكامل بعد إطفائه، لذلك تحقق من التشفير قبل فصل التيار."},
   {"en": "Phones go into a Faraday bag at once so they cannot be wiped remotely, and every item is bagged, sealed with a numbered seal and logged.",
    "ar": "ويوضع الهاتف في حقيبة فاراداي فورا حتى لا يمسح عن بعد، ثم يعبأ كل دليل ويختم بختم مرقم ويكتب في السجل."}
  ],

@@ -20,7 +20,7 @@
  ],
  "steps": [
   {"en": "Hash the capture before opening it", "ar": "احسب بصمة التسجيل قبل فتحه"},
-  {"en": "List conversations by bytes", "ar": "رتب المحادثات حسب حجم البيانات"},
+  {"en": "List conversations by bytes", "ar": "رتب المحادثات بحسب حجم البيانات"},
   {"en": "Extract DNS names and TLS server names", "ar": "استخرج أسماء DNS وأسماء خوادم TLS"},
   {"en": "Measure the timing of repeated connections", "ar": "احسب الفواصل بين الاتصالات المتكررة"},
   {"en": "Carve files from clear text sessions", "ar": "استخلص الملفات من الجلسات غير المشفرة"}

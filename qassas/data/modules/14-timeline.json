@@ -9,7 +9,7 @@
   {"en": "Find the pivot point of an incident", "ar": "تحديد نقطة التحول في الحادثة"}
  ],
  "lesson": [
-  {"en": "Each source speaks its own clock: FILETIME in shortcuts, WebKit time in Chromium, local time in syslog, epoch seconds in captures and local time in EXIF.",
+  {"en": "Each source keeps its own clock: FILETIME in shortcuts, WebKit time in Chromium, local time in syslog, epoch seconds in captures and local time in EXIF.",
    "ar": "لكل مصدر ساعته الخاصة، ففي الاختصارات FILETIME، وفي Chromium وقت WebKit، وفي Syslog الوقت المحلي، وفي تسجيلات الشبكة ثوان منذ بداية Unix، وفي EXIF الوقت المحلي."},
   {"en": "Convert everything to UTC first, sort, and only then display in Kuwait time, UTC+03:00. Mixing zones is the most common timeline mistake.",
    "ar": "انقل كل شيء إلى UTC أولا ثم رتبه، وبعد ذلك اعرضه بتوقيت الكويت UTC+03:00، لأن خلط المناطق الزمنية هو أشهر أخطاء الخط الزمني."},

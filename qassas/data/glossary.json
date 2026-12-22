@@ -118,7 +118,7 @@
  {"id": "super-timeline", "module": "timeline",
   "term": {"en": "Super timeline", "ar": "الخط الزمني الشامل"},
   "def": {"en": "One timeline built from every source at once: file system, logs, browser, registry and network, sorted by time.",
-          "ar": "خط زمني واحد يبنى من كل المصادر معا، كنظام الملفات والسجلات والمتصفح وسجل Windows والشبكة، ويرتب حسب الوقت."}},
+          "ar": "خط زمني واحد يبنى من كل المصادر معا، كنظام الملفات والسجلات والمتصفح وسجل Windows والشبكة، ويرتب بحسب الوقت."}},
  {"id": "utc", "module": "timeline",
   "term": {"en": "UTC and Kuwait time", "ar": "التوقيت العالمي وتوقيت الكويت"},
   "def": {"en": "Kuwait runs on Arabia Standard Time, UTC+03:00, all year with no daylight saving, so 09:00 in Kuwait is 06:00 UTC.",

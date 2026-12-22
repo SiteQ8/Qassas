@@ -12,8 +12,14 @@ const store = {
 // ---------------------------------------------------------------- helpers
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// A name such as .example or %PDF begins with a sign, and in an Arabic line the sign needs a mark to stay on its left.
-const signs = (s) => (S.lang === 'ar' ? s.replace(/(^|\s)(?=[.%][A-Za-z])/g, '$1\u200e') : s);
+// In an Arabic line a sign that begins a word (.example, %PDF, +03:00), a row of bytes and a code that begins with a number
+// (17-F-002) need a mark to keep their order, and in both languages a code such as SHA-256 stays on one line.
+function signs(s) {
+  const held = s.replace(/([A-Z]|\b\d{2,3})-(?=\d|[A-Z]-)/g, '$1-\u2060');
+  return S.lang === 'ar' ? held.replace(/(^|[\s(])(?=[.%+][A-Za-z0-9])|\b(?=\d\d(?: [0-9A-F]{2}){2,}\b|\d+-\u2060[A-Z])/g, '$1\u200e') : held;
+}
+// A command may break after a space or a slash on a phone, never inside a name.
+const command = (c) => `<span class="cmd">${esc(c).replace(/[^\s/]+\/?/g, (w) => `<span>${w}</span>${w.endsWith('/') ? '<wbr>' : ''}`)}</span>`;
 const L = (pair) => (pair ? signs(pair[S.lang] ?? pair.en) : '');
 function t(key, vars) {
   const entry = S.data.ui[key];
@@ -138,7 +144,7 @@ function home() {
         <p>${t('kit.lede')}</p>
         <ul class="ticks">${['kit.p1', 'kit.p2', 'kit.p3'].map((k) => `<li>${t(k)}</li>`).join('')}</ul>
       </div>
-      <pre class="code" dir="ltr"><code>${esc(d.install)}</code></pre>
+      <pre class="code" dir="ltr"><code>${d.install.split('\n').map(command).join('')}</code></pre>
     </div>
   </section>
 
@@ -227,7 +233,7 @@ function moduleView(id) {
         <h2>${t('mod.pitfalls')}</h2>
         <ul class="pitfalls">${m.pitfalls.map((p) => `<li>${icon('warn')}<span>${esc(L(p))}</span></li>`).join('')}</ul>
         <div class="kuwait-note"><h2>${t('mod.kuwait')}</h2><p>${esc(L(m.kuwait))}</p></div>
-        ${m.commands.length ? `<h2>${t('mod.commands')}</h2><pre class="code" dir="ltr"><code>${m.commands.map(esc).join('\n')}</code></pre>` : ''}
+        ${m.commands.length ? `<h2>${t('mod.commands')}</h2><pre class="code" dir="ltr"><code>${m.commands.map(command).join('')}</code></pre>` : ''}
         ${refs(m)}
         <h2>${t('mod.quiz')}</h2>
         <div class="quiz">${m.quiz.map((q, qi) => quizItem(m, q, qi)).join('')}</div>
@@ -352,7 +358,7 @@ const LABS = {
           const marked = [...h.sha256].map((c, i) => (c !== before.sha256[i] ? `<b>${c}</b>` : c)).join('');
           diff = `<p class="avalanche">${t('hash.changed', { n: num(n) })}</p><p class="digest" dir="ltr">${marked}</p>`;
         }
-        out.innerHTML = `<dl class="kv" dir="ltr"><dt>bytes</dt><dd>${bytes.length}</dd><dt>MD5</dt><dd>${h.md5}</dd><dt>SHA-1</dt><dd>${h.sha1}</dd><dt>SHA-256</dt><dd>${h.sha256}</dd></dl>${diff}`;
+        out.innerHTML = `<dl class="kv"><dt>${t('hash.size')}</dt><dd dir="ltr">${bytes.length}</dd><dt>MD5</dt><dd dir="ltr">${h.md5}</dd><dt>SHA-1</dt><dd dir="ltr">${h.sha1}</dd><dt>SHA-256</dt><dd dir="ltr">${h.sha256}</dd></dl>${diff}`;
         before = { ...h, label };
       };
       const fromText = () => show(new TextEncoder().encode(ta.value), 'text');
@@ -395,7 +401,7 @@ const LABS = {
         if (m.gps) {
           const near = core.nearestAreas(S.data.areas, m.gps.lat, m.gps.lon);
           const max = Math.max(...near.map((a) => a.km), 1);
-          place = `<h3>${t('exif.near')}</h3><ol class="near">${near.map((a, i) => `<li${i ? '' : ' class="best"'}><span>${esc(L(a.name))}</span><span class="bar" style="--w:${Math.max(4, 100 - (a.km / max) * 96)}%"></span><span dir="ltr">${a.km} km</span></li>`).join('')}</ol>
+          place = `<h3>${t('exif.near')}</h3><ol class="near">${near.map((a, i) => `<li${i ? '' : ' class="best"'}><span>${esc(L(a.name))}</span><span class="bar" style="--w:${Math.max(4, 100 - (a.km / max) * 96)}%"></span><span>${t('exif.km', { n: num(a.km) })}</span></li>`).join('')}</ol>
             <p class="fine">${t('exif.approx')}</p>`;
         }
         out.innerHTML = `<dl class="kv"><dt>${t('sig.name')}</dt><dd dir="ltr">${esc(name)}</dd>
@@ -498,7 +504,8 @@ function strip(events) {
   const start = Date.parse('2026-10-04T04:30:00Z');
   const end = Date.parse('2026-10-04T07:00:00Z');
   const lanes = [...new Set(S.data.timeline.map((e) => e.source))];
-  const W = 1000;
+  const narrow = window.innerWidth < 720;
+  const W = narrow ? 360 : 1000;
   const lh = 18;
   const H = lanes.length * lh + 26;
   const x = (iso) => ((Date.parse(iso) - start) / (end - start)) * W;
@@ -512,7 +519,7 @@ function strip(events) {
   }
   const marks = day.filter((e) => Date.parse(e.time_utc) >= start && Date.parse(e.time_utc) <= end).map((e) => {
     const y = lanes.indexOf(e.source) * lh + 4;
-    return `<rect x="${x(e.time_utc).toFixed(1)}" y="${y}" width="${e.pivot ? 4 : 2}" height="${lh - 6}" class="src-${e.source}${e.pivot ? ' pivot' : ''}"><title>${esc(core.toZone(e.time_utc, S.zone))} ${esc(e.description)}</title></rect>`;
+    return `<rect x="${x(e.time_utc).toFixed(1)}" y="${y}" width="${(e.pivot ? 4 : 2) / (narrow ? 1.5 : 1)}" height="${lh - 6}" class="src-${e.source}${e.pivot ? ' pivot' : ''}"><title>${esc(core.toZone(e.time_utc, S.zone))} ${esc(e.description)}</title></rect>`;
   }).join('');
   return `<figure class="strip evidence"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('tl.strip'))}" dir="ltr">${ticks}${marks}</svg>
     <figcaption>${t('tl.strip')}</figcaption></figure>`;
@@ -531,7 +538,7 @@ function caseBody(compact) {
         <label for="a-${q.id}"><span class="n">${i + 1}</span>${esc(L(q))}</label>
         <input id="a-${q.id}" name="${q.id}" autocomplete="off" dir="auto">
         <span class="mark" aria-live="polite"></span>
-        <details><summary>${t('case.hint')}</summary><code dir="ltr">${esc(q.command)}</code></details>
+        <details><summary>${t('case.hint')}</summary><code dir="ltr">${command(q.command)}</code></details>
       </div>`).join('')}
       <div class="row"><button class="btn primary" type="submit">${t('case.check')}</button><output id="score" aria-live="polite"></output></div>
     </form>`;
@@ -608,7 +615,7 @@ function tools(focus) {
     ${d.categories.map((c) => {
       const list = d.tools.filter((x) => x.category === c.id);
       return `<h2>${esc(L(c.name))}</h2><table class="ledger tools"><tbody>${list.map((x) => `<tr id="${x.id}"${x.id === focus ? ' class="focus"' : ''}>
-        <th scope="row">${link(esc(x.url), esc(x.name))}</th><td>${esc(L(x.desc))}</td><td dir="ltr" class="fine">${esc(x.license)}<br>${esc(x.platform)}</td></tr>`).join('')}</tbody></table>`;
+        <th scope="row">${link(esc(x.url), esc(x.name))}</th><td>${esc(L(x.desc))}</td><td class="fine"><bdi>${esc(signs((S.lang === 'ar' && x.license_ar) || x.license))}</bdi><br><bdi>${esc((S.lang === 'ar' && x.platform_ar) || x.platform)}</bdi></td></tr>`).join('')}</tbody></table>`;
     }).join('')}</section>`;
 }
 

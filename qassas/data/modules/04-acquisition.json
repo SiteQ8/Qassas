@@ -31,7 +31,7 @@
   {"en": "Hashing only the image and not the source, which proves nothing about the copy.",
    "ar": "حساب بصمة الصورة وحدها دون المصدر، وهذا لا يثبت شيئا عن صحة النسخة."}
  ],
- "kuwait": {"en": "The Central Bank of Kuwait's resilience framework asks regulated institutions for hashing and logging of forensic work, so these steps are an expectation in the financial sector.",
+ "kuwait": {"en": "The Central Bank of Kuwait's resilience framework asks regulated institutions for hashing and logging of forensic work, so the financial sector is expected to follow these steps.",
             "ar": "يطلب إطار المرونة الصادر عن بنك الكويت المركزي من المؤسسات الخاضعة لرقابته حساب البصمات وتسجيل أعمال الفحص، ولذلك تعد هذه الخطوات متوقعة في القطاع المالي."},
  "law_refs": ["kw-cbk-corf-2025", "intl-iso-27037-2012", "intl-swgde-best-practices"],
  "tools": ["guymager", "libewf", "sleuthkit"],
