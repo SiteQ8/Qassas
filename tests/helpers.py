@@ -1,8 +1,9 @@
 """Shared language rules, enforced by the tests.
 
-Arabic text follows the house rule: a period only closes a sentence, clauses
-are joined with connectives (و، ف، ثم، أو، لأن، لذا، بل، لكن...) rather than
-commas or semicolons, and no Latin punctuation sits inside Arabic prose.
+Arabic text follows the house rule: a period only closes a sentence, and its
+clauses are joined with connectives (و، ف، ثم، أو، لأن، لذلك، بل، لكن...) after an
+Arabic comma where one is needed. There are no diacritics, no semicolons and no
+Latin punctuation inside Arabic prose.
 Identifiers such as file names, domains, standards and commands are written in
 Latin script and are exempt from those checks, because their dots and colons
 are part of the name, not punctuation.
@@ -17,6 +18,7 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ARABIC = re.compile("[\u0600-\u06FF]")
+MARKS = re.compile("[\u064b-\u0652\u0670]")
 DASHES = re.compile("[\u2012\u2013\u2014\u2015\u2212]")
 # A Latin identifier: letters, digits and the joiners used in names like laptop.img, ECC-2:2024 or C:\Users.
 LATIN_TOKEN = re.compile(r"\.?[A-Za-z0-9][A-Za-z0-9_./:\\@+&%#=?<>-]*[A-Za-z0-9>]|[A-Za-z]")
@@ -48,8 +50,12 @@ def arabic_problems(ar, kind):
             out.append("a period may only close the sentence (found %d)" % periods)
     elif periods:
         out.append("a label carries no period")
-    if re.search("[\u060C\u061B]", ar):
-        out.append("no Arabic comma or semicolon, join clauses with connectives")
+    if "\u061b" in ar:
+        out.append("no semicolon, join clauses with connectives")
+    if re.search("\\s\u060c|\u060c(?! )", ar):
+        out.append("a comma follows its word and is followed by one space")
+    if MARKS.search(ar):
+        out.append("no diacritics")
     if re.search(r"[,;:!]", bare):
         out.append("no Latin punctuation inside Arabic")
     for tok in LATIN_TOKEN.findall(PLACEHOLDER.sub(" ", ar)):

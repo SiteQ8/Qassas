@@ -33,10 +33,13 @@ const routes = ['', 'learn', ...bundle.modules.map((m) => 'learn/' + m.id), 'lab
   'case', 'watch', 'law', 'law/SA', 'law/INTL', 'tools', 'glossary', 'about', 'nowhere'];
 const enPhrases = Object.values(bundle.ui).map((v) => v.en).filter((s) => s.split(' ').length >= 3 && !/[{]/.test(s));
 
+// The note of a first visit covers the page until it is read, so the tests arrive as a returning visitor.
+const seen = () => localStorage.setItem('qassas-notice', '1');
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 for (const lang of ['ar', 'en']) {
   for (const width of [390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
+    await page.addInitScript(seen);
     const errors = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('pageerror', (e) => errors.push(e.message));
@@ -91,6 +94,7 @@ for (const lang of ['ar', 'en']) {
 
 // ---------------------------------------------------------------- labs work end to end
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await page.addInitScript(seen);
 const errs = [];
 page.on('pageerror', (e) => errs.push(e.message));
 await page.goto(`${base}/?lang=en#/labs/hash`, { waitUntil: 'networkidle' });

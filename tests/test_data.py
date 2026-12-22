@@ -57,7 +57,10 @@ class LanguageTests(unittest.TestCase):
 
     def test_the_rule_itself(self):
         self.assertTrue(arabic_problems("جملة أولى. جملة ثانية.", "sentence"))
-        self.assertTrue(arabic_problems("جملة، فيها فاصلة.", "sentence"))
+        self.assertFalse(arabic_problems("جملة، فيها فاصلة.", "sentence"))
+        self.assertTrue(arabic_problems("جملة ،فيها فاصلة.", "sentence"))
+        self.assertTrue(arabic_problems("جملة؛ فيها فاصلة منقوطة.", "sentence"))
+        self.assertTrue(arabic_problems("جمل\u064c فيها تنوين.", "sentence"))
         self.assertTrue(arabic_problems("بها: نقطتان.", "sentence"))
         self.assertTrue(arabic_problems("كلمة stray هنا.", "sentence"))
         self.assertFalse(arabic_problems("افتح الملف laptop.img ثم احسب بصمة SHA-256 له.", "sentence"))

@@ -5,9 +5,9 @@ Corrections and additions are welcome, especially to the law register, new lesso
 ## Ground rules
 
 - Every piece of content exists in Arabic and English. A pull request that adds one language only fails the tests.
-- Arabic follows one rule: a period only closes a sentence. Join clauses with connectives such as و، ف، ثم،
-  لأن، لذا، لكن، بل rather than commas, semicolons or colons. Labels carry no period. Write natural Arabic for
-  the context, never a word for word translation.
+- In Arabic a period only closes a sentence. Join its clauses with connectives such as و، ف، ثم، لأن، لذلك، لكن، بل,
+  with a comma before them where the sentence needs one, and use no semicolons, no colons and no diacritics.
+  Labels carry no period. Write natural Arabic for the context, never a word for word translation.
 - Every number in the English text must appear in the Arabic text. The tests compare them.
 - No Unicode dashes. Use a comma, a full stop or the word you mean.
 - Laws and standards need a source a reader can open. Mark anything you could not confirm in the caveat.

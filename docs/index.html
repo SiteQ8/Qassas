@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قصّاص Qassas: التحليل الجنائي الرقمي</title>
-<meta name="description" content="Open digital forensics education for Kuwait and the Gulf: 15 bilingual modules, labs on synthetic evidence, a zero dependency toolkit and an MCP server. تعليم مفتوح للتحليل الجنائي الرقمي في الكويت والخليج.">
+<title>قصاص، التحقيق الرقمي | Qassas</title>
+<meta name="description" content="دورة في التحقيق الرقمي للكويت والخليج العربي، فيها 15 وحدة ومختبرات على أدلة مصطنعة وأدوات تعمل على جهازك. A course in digital forensics for Kuwait and the Gulf: 15 modules, labs on synthetic evidence and a toolkit for your own machine.">
 <meta name="theme-color" content="#EFE6D6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12152B" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://qassas.3li.info/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="قصّاص Qassas: Read the trace. Prove every step.">
-<meta property="og:description" content="Open digital forensics education for Kuwait and the Gulf, in Arabic and English.">
+<meta property="og:title" content="قصاص | Qassas">
+<meta property="og:description" content="اقرأ الأثر وأثبت كل خطوة. A course in digital forensics for Kuwait and the Gulf, in Arabic and English.">
 <meta property="og:url" content="https://qassas.3li.info/">
 <meta property="og:image" content="https://qassas.3li.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,42 +22,82 @@
 <link rel="preload" href="data/bundle.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
 <script type="module" src="assets/app.js"></script>
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<a class="skip" href="#app" data-t="nav.skip">تخطَّ إلى المحتوى</a>
+<a class="skip" href="#app" data-t="nav.skip">انتقل إلى المحتوى</a>
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="#/" aria-label="Qassas">
       <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" class="mark-bg"/><ellipse cx="15" cy="24" rx="5" ry="8.5" transform="rotate(-12 15 24)" class="mark-foot"/><ellipse cx="26" cy="14" rx="4.2" ry="7" transform="rotate(12 26 14)" class="mark-foot2"/></svg>
-      <span class="brand-name"><span lang="ar">قصّاص</span><span lang="en">Qassas</span></span>
+      <span class="brand-name" data-t="site.short">قصاص</span>
     </a>
-    <nav class="main" data-t-aria="nav.label" aria-label="الأقسام">
-      <a href="#/learn" data-t="nav.learn">التعلّم</a>
+    <nav class="main" id="nav" data-t-aria="nav.label" aria-label="الأقسام">
+      <a href="#/learn" data-t="nav.learn">الدورة</a>
       <a href="#/labs" data-t="nav.labs">المختبرات</a>
       <a href="#/case" data-t="nav.case">القضية</a>
-      <a href="#/watch" data-t="nav.watch">شاهد</a>
+      <a href="#/watch" data-t="nav.watch">الفيديو</a>
       <a href="#/law" data-t="nav.law">القانون</a>
       <a href="#/tools" data-t="nav.tools">الأدوات</a>
       <a href="#/glossary" data-t="nav.glossary">المصطلحات</a>
-      <a href="#/about" data-t="nav.about">عن المشروع</a>
+      <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن قصاص</span><span data-l="en" lang="en">About</span></a>
+      <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
     </nav>
+    <button type="button" id="menu" class="lang menu" aria-expanded="false" aria-controls="nav" data-t="nav.menu">القائمة</button>
     <button type="button" id="lang" class="lang">English</button>
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <noscript><p class="wrap page">قصّاص يحتاج إلى JavaScript لعرض الدروس والمختبرات. Qassas needs JavaScript for its lessons and labs. The toolkit and every lesson are also on <a href="https://github.com/SiteQ8/Qassas">GitHub</a>.</p></noscript>
+  <noscript><p class="wrap page">يحتاج قصاص إلى JavaScript لعرض الدروس والمختبرات، والأدوات والدروس كلها على <a href="https://github.com/SiteQ8/Qassas">GitHub</a> أيضا. <span lang="en" dir="ltr">Qassas needs JavaScript for its lessons and labs. The toolkit and every lesson are on GitHub too.</span></p></noscript>
 </main>
 <footer class="foot">
   <div class="wrap foot-inner">
-    <p><strong lang="ar">قصّاص</strong> <span lang="en">Qassas</span> <span data-t="foot.line">تعليم مفتوح للتحليل الجنائي الرقمي في الكويت والخليج</span></p>
-    <p><a href="https://github.com/SiteQ8/Qassas">GitHub</a> <span aria-hidden="true">·</span> <span data-t="foot.license">الشيفرة MIT والمحتوى CC BY 4.0</span> <span aria-hidden="true">·</span> <span data-t="foot.author">علي العنزي</span></p>
+    <p><strong data-t="site.short">قصاص</strong> <span data-t="foot.line">تعليم التحقيق الرقمي في الكويت والخليج العربي</span></p>
+    <ul class="foot-links">
+      <li><a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن قصاص</span><span data-l="en" lang="en">About</span></a></li>
+      <li><a href="#/about" data-t="about.title">الاسم والرخصة</a></li>
+      <li><a href="https://github.com/SiteQ8/Qassas">GitHub</a></li>
+      <li data-t="foot.license">الشيفرة برخصة MIT والمحتوى برخصة CC BY 4.0</li>
+      <li data-t="foot.author">علي العنزي</li>
+    </ul>
   </div>
 </footer>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">قصاص عمل مستقل لعلي العنزي للتعليم ولا يمثل أي جهة، وأدلته مصطنعة وأشخاصه خياليون، وسجله القانوني ليس استشارة قانونية، فلا تفحص جهازا لا تملكه إلا بإذن صاحبه أو بسند قانوني.</span><span data-l="en" lang="en" dir="ltr">Qassas is independent work by Ali AlEnezi for teaching, and it represents no organisation. Its evidence is synthetic, its people are invented and its legal register is not legal advice. Examine a device you do not own only with its owner&#x27;s permission or on a legal basis.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at=".hero .actions" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابدأ من هنا</span><span data-l="en" lang="en" dir="ltr">Start here</span></h2><p><span data-l="ar" lang="ar" dir="rtl">ادخل الدورة من أول وحدة، أو اذهب مباشرة إلى القضية التدريبية.</span><span data-l="en" lang="en" dir="ltr">Enter the course at its first module, or go straight to the practice case.</span></p></div>
+      <div class="sq-step" data-at=".player" hidden><h2><span data-l="ar" lang="ar" dir="rtl">شرح قصير</span><span data-l="en" lang="en" dir="ltr">A short explainer</span></h2><p><span data-l="ar" lang="ar" dir="rtl">شاهد مراحل التحقيق الرقمي من الأثر الأول حتى التقرير.</span><span data-l="en" lang="en" dir="ltr">See the stages of digital forensics, from the first trace to the report.</span></p></div>
+      <div class="sq-step" data-at=".trail-list" hidden><h2><span data-l="ar" lang="ar" dir="rtl">وحدات الدورة</span><span data-l="en" lang="en" dir="ltr">The modules</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر وحدة، ففي كل منها درس وخطوات واختبار قصير، ومع بعضها مختبر.</span><span data-l="en" lang="en" dir="ltr">Pick a module. Each has a lesson, steps and a short quiz, and some come with a lab.</span></p></div>
+      <div class="sq-step" data-at=".ledger" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المختبرات</span><span data-l="en" lang="en" dir="ltr">The labs</span></h2><p><span data-l="ar" lang="ar" dir="rtl">تعمل في متصفحك على أدلة مصطنعة أو على ملف من جهازك.</span><span data-l="en" lang="en" dir="ltr">They run in your browser, on synthetic evidence or on a file of your own.</span></p></div>
+      <div class="sq-step" data-at=".counts" hidden><h2><span data-l="ar" lang="ar" dir="rtl">السجل القانوني</span><span data-l="en" lang="en" dir="ltr">The legal register</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط على دولة لترى قوانين الدليل الرقمي والإبلاغ عن الاختراق فيها.</span><span data-l="en" lang="en" dir="ltr">Press a country to see its laws on digital evidence and breach reporting.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="qassas-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

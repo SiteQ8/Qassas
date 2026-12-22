@@ -12,15 +12,25 @@ const store = {
 // ---------------------------------------------------------------- helpers
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const L = (pair) => (pair ? pair[S.lang] ?? pair.en : '');
+// A name such as .example or %PDF begins with a sign, and in an Arabic line the sign needs a mark to stay on its left.
+const signs = (s) => (S.lang === 'ar' ? s.replace(/(^|\s)(?=[.%][A-Za-z])/g, '$1\u200e') : s);
+const L = (pair) => (pair ? signs(pair[S.lang] ?? pair.en) : '');
 function t(key, vars) {
   const entry = S.data.ui[key];
   if (!entry) { console.error('missing ui key', key); return key; }
-  let s = entry[S.lang];
+  let s = signs(entry[S.lang]);
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
   return s;
 }
 const num = (n) => String(n);
+// Arabic counts hours in four ways: ساعة، ساعتان، 3 ساعات، 11 ساعة.
+function hours(n, lab) {
+  const ar = S.lang === 'ar';
+  const key = n === 1 ? 'learn.hours.one' : ar && n === 2 ? 'learn.hours.two' : ar && n <= 10 ? 'learn.hours.few' : 'learn.hours.many';
+  const h = t(key, { h: num(n) });
+  return lab ? t('learn.withlab', { h }) : h;
+}
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const img = (id, small = true, alt = '') => `<img src="media/scenes/${esc(id)}${small ? '-sm' : ''}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async" width="${small ? 672 : 1344}" height="${small ? 376 : 752}">`;
 const byId = (list, id) => list.find((x) => x.id === id);
 const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -48,7 +58,7 @@ function applyChrome() {
   const toggle = document.getElementById('lang');
   toggle.textContent = S.lang === 'ar' ? 'English' : 'العربية';
   toggle.lang = S.lang === 'ar' ? 'en' : 'ar';
-  document.querySelectorAll('nav.main a').forEach((a) => {
+  document.querySelectorAll('nav.main a[href^="#/"]').forEach((a) => {
     const target = a.getAttribute('href').slice(2);
     a.toggleAttribute('aria-current', S.route[0] === target || (target === '' && !S.route[0]));
     if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
@@ -75,7 +85,7 @@ function home() {
       <h1 id="hero-title">${t('hero.title')}</h1>
       <p class="lede">${t('hero.lede', { m: num(mods.length), h: num(hours), l: num(d.labs.length) })}</p>
       <div class="actions">
-        ${link('#/learn', t('hero.start') + icon('arrow'), 'btn primary')}
+        ${link('#/learn', t('hero.start'), 'btn primary')}
         ${link('#/case', t('hero.case'), 'btn ghost')}
       </div>
       ${trail(12, 'hero-trail')}
@@ -87,7 +97,6 @@ function home() {
       <div>
         <h2 id="watch-title">${t('watch.title')}</h2>
         <p>${t('watch.lede')}</p>
-        <p class="fine">${t('watch.credit')}</p>
       </div>
       ${video()}
     </div>
@@ -101,14 +110,14 @@ function home() {
   </section>
 
   <section class="wrap section" aria-labelledby="trail-title">
-    <div class="section-head"><h2 id="trail-title">${t('learn.title')}</h2>${link('#/learn', t('learn.all') + icon('arrow'), 'more')}</div>
+    <div class="section-head"><h2 id="trail-title">${t('learn.title')}</h2>${link('#/learn', t('learn.all'), 'see-all')}</div>
     <p class="measure">${t('learn.lede')}</p>
     ${moduleTrail(mods)}
   </section>
 
   <section class="band sand" aria-labelledby="labs-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="labs-title">${t('labs.title')}</h2>${link('#/labs', t('labs.all') + icon('arrow'), 'more')}</div>
+      <div class="section-head"><h2 id="labs-title">${t('labs.title')}</h2>${link('#/labs', t('labs.all'), 'see-all')}</div>
       ${labLedger()}
     </div>
   </section>
@@ -117,7 +126,7 @@ function home() {
     <div>
       <h2 id="case-title">${L(d.case.title)}</h2>
       ${d.case.brief.slice(0, 2).map((p) => `<p>${esc(L(p))}</p>`).join('')}
-      ${link('#/case', t('case.open') + icon('arrow'), 'btn primary')}
+      ${link('#/case', t('case.open'), 'btn primary')}
     </div>
     <figure>${img('04-evidence-bag', true, t('case.alt'))}<figcaption>${esc(d.case.ref)}</figcaption></figure>
   </section>
@@ -134,7 +143,7 @@ function home() {
   </section>
 
   <section class="wrap section" aria-labelledby="law-title">
-    <div class="section-head"><h2 id="law-title">${t('law.title')}</h2>${link('#/law', t('law.all') + icon('arrow'), 'more')}</div>
+    <div class="section-head"><h2 id="law-title">${t('law.title')}</h2>${link('#/law', t('law.all'), 'see-all')}</div>
     <p class="measure">${t('law.lede')}</p>
     <ul class="counts">${countryCounts()}</ul>
   </section>`;
@@ -147,7 +156,7 @@ function video() {
       <source src="${esc(v.src)}" type="video/mp4">
       <track kind="captions" src="${esc(v.vtt)}" srclang="${S.lang}" label="${esc(t('lang.name'))}" default>
     </video>
-    <figcaption>${t('watch.caption', { d: num(v.seconds) })}</figcaption>
+    <figcaption>${t('watch.caption', { d: clock(v.seconds) })}</figcaption>
   </figure>`;
 }
 
@@ -155,9 +164,9 @@ function moduleTrail(mods) {
   return `<ol class="trail-list">${mods.map((m) => `
     <li>
       <a href="#/learn/${m.id}">
-        <span class="step" aria-hidden="true">${String(m.n).padStart(2, '0')}</span>
+        <span class="step" aria-hidden="true">${num(m.n)}</span>
         <span class="tl-body"><strong>${esc(L(m.title))}</strong><span>${esc(L(m.summary))}</span></span>
-        <span class="tl-meta">${t('learn.hours', { h: num(m.hours) })}${m.lab ? ` <span class="tag">${t('learn.haslab')}</span>` : ''}</span>
+        <span class="tl-meta">${hours(m.hours, m.lab)}</span>
       </a>
     </li>`).join('')}</ol>`;
 }
@@ -207,8 +216,8 @@ function moduleView(id) {
       <aside class="module-side">
         <h2>${t('mod.objectives')}</h2>
         <ul class="ticks">${m.objectives.map((o) => `<li>${esc(L(o))}</li>`).join('')}</ul>
-        <p class="fine">${t('learn.hours', { h: num(m.hours) })}</p>
-        ${lab ? link('#/labs/' + lab.id, t('mod.openlab', { lab: esc(L(lab.title)) }) + icon('arrow'), 'btn primary') : ''}
+        <p class="fine">${hours(m.hours)}</p>
+        ${lab ? link('#/labs/' + lab.id, t('mod.openlab', { lab: esc(L(lab.title)) }), 'btn primary') : ''}
       </aside>
       <div class="prose">
         <h2>${t('mod.lesson')}</h2>
@@ -572,7 +581,6 @@ function watch() {
   const d = S.data;
   return `<section class="wrap page"><h1>${t('watch.title')}</h1><p class="measure">${t('watch.lede')}</p>
     ${video()}
-    <p class="fine">${t('watch.credit')}</p>
     <h2>${t('watch.scenes')}</h2>
     <ul class="gallery">${d.media.map((m) => `<li><figure>${img(m.id, true, L(m.caption))}<figcaption>${esc(L(m.caption))}</figcaption></figure></li>`).join('')}</ul>
   </section>`;
@@ -625,8 +633,8 @@ function about() {
   const d = S.data;
   return `<section class="wrap page prose"><h1>${t('about.title')}</h1>
     ${['about.p1', 'about.p2', 'about.p3'].map((k) => `<p>${t(k)}</p>`).join('')}
-    <h2>${t('about.media')}</h2><p>${t('about.media.p')}</p>
     <h2>${t('about.author')}</h2><p>${esc(L(d.author))}</p>
+    <h2>${t('about.media')}</h2><p>${t('about.media.p')}</p>
     <h2>${t('about.license')}</h2><p>${t('about.license.p')}</p>
     <h2>${t('about.contribute')}</h2><p>${t('about.contribute.p')}</p>
     <p>${link('https://github.com/SiteQ8/Qassas', 'github.com/SiteQ8/Qassas')}</p>
@@ -680,6 +688,18 @@ async function boot() {
   const nav = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
   S.lang = ['ar', 'en'].includes(param) ? param : ['ar', 'en'].includes(saved) ? saved : nav;
   document.getElementById('lang').addEventListener('click', () => setLang(S.lang === 'ar' ? 'en' : 'ar'));
+  const menu = document.getElementById('menu');
+  const openMenu = (on) => { menu.setAttribute('aria-expanded', on); document.querySelector('.top').classList.toggle('open', on); };
+  menu.addEventListener('click', () => openMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.querySelector('nav.main').addEventListener('click', () => openMenu(false));
+  // The tour walks through the front page, so from any other page it goes there first.
+  document.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-tour]');
+    if (!button || !S.route.length) return;
+    e.stopImmediatePropagation();
+    window.addEventListener('hashchange', () => setTimeout(() => button.click(), 60), { once: true });
+    location.hash = '#/';
+  }, true);
   window.addEventListener('hashchange', render);
   render();
   document.documentElement.classList.add('ready');
@@ -687,5 +707,5 @@ async function boot() {
 
 boot().catch((err) => {
   console.error(err);
-  app.innerHTML = '<p class="wrap page">Qassas could not load its data. قصّاص لم يتمكن من تحميل بياناته</p>';
+  app.innerHTML = '<p class="wrap page">Qassas could not load its data. <span lang="ar">لم يتمكن قصاص من تحميل بياناته</span></p>';
 });

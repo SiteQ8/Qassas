@@ -10,7 +10,7 @@
   },
   "summary": {
    "en": "Kuwait's main cybercrime law. It defines terms such as electronic data, electronic document or record and illegal access, and criminalises unauthorised access, data damage, electronic forgery, interception, online fraud, threats, blackmail and misuse of card data. Examiners need it because the offence charged and its aggravating factors decide what the digital evidence has to prove.",
-   "ar": "هو قانون الجرائم الإلكترونية الأساسي في الكويت إذ يعرّف البيانات والمستند الإلكتروني والدخول غير المشروع ويجرّم الدخول دون إذن وإتلاف البيانات والتزوير الإلكتروني والتنصت والاحتيال والتهديد والابتزاز وإساءة استخدام بيانات البطاقات لذلك يحدد التهمة وظروفها المشددة ما يجب أن يثبته الدليل الرقمي."
+   "ar": "قانون الجرائم الإلكترونية الأساسي في الكويت، يحدد معنى البيانات والمستند الإلكتروني والدخول غير المشروع، ويجرم الدخول دون إذن وإتلاف البيانات والتزوير الإلكتروني والتنصت والاحتيال والتهديد والابتزاز وإساءة استخدام بيانات البطاقات، ولذلك تحدد التهمة وظروفها المشددة ما يجب أن يثبته الدليل الرقمي."
   },
   "notes_en": [
    "Article 2 punishes illegal access to a computer, system or network, with higher penalties if data is deleted, altered or disclosed, higher again if the data is personal, and highest if the offender committed or facilitated it during or because of their job.",
@@ -38,7 +38,7 @@
   },
   "summary": {
    "en": "Gives electronic records, documents, messages and signatures the same legal effect and force as proof as paper in civil, commercial and administrative transactions. It lists the conditions an electronic record must meet to count, which maps directly onto how an examiner preserves, hashes and documents a record.",
-   "ar": "يمنح السجلات والمستندات والرسائل والتوقيعات الإلكترونية الأثر القانوني وحجية الإثبات ذاتها للورق في المعاملات المدنية والتجارية والإدارية ويضع شروطاً للسجل الإلكتروني تتطابق مع طريقة الفاحص في حفظ السجل وحساب بصمته وتوثيقه."
+   "ar": "يمنح السجلات والمستندات والرسائل والتوقيعات الإلكترونية ما للورق من أثر قانوني وحجية في الإثبات في المعاملات المدنية والتجارية والإدارية، ويضع شروطا للسجل الإلكتروني تتطابق مع طريقة الفاحص في حفظ السجل وحساب بصمته وتوثيقه."
   },
   "notes_en": [
    "Article 3 gives electronic records, documents, messages, transactions and signatures the same legal effect and force as proof as written ones in civil, commercial and administrative transactions.",
@@ -65,7 +65,7 @@
   },
   "summary": {
    "en": "Creates CITRA as the telecom and ICT regulator and sets rules on the confidentiality of communications, bugging devices, inspection powers and telecom offences. Examiners meet it when evidence comes from operators, subscriber records or intercepted communications.",
-   "ar": "ينشئ هيئة الاتصالات وتقنية المعلومات جهةً منظمة للقطاع ويضع قواعد سرية الاتصالات وأجهزة التنصت وصلاحيات التفتيش وجرائم الاتصالات لذا يرجع إليه الفاحص حين يأتي الدليل من المشغلين أو سجلات المشتركين أو الاتصالات المعترضة."
+   "ar": "ينشئ هيئة الاتصالات وتقنية المعلومات جهة منظمة للقطاع، ويضع قواعد سرية الاتصالات وأجهزة التنصت وصلاحيات التفتيش وجرائم الاتصالات، ويرجع إليه الفاحص حين يأتي الدليل من المشغلين أو سجلات المشتركين أو الاتصالات المعترضة."
   },
   "notes_en": [
    "Article 51 makes phone calls and private telecommunications confidential and holds violators legally accountable.",
@@ -92,7 +92,7 @@
   },
   "summary": {
    "en": "Kuwait's criminal procedure code. It sets who investigates, how searches and seizures are ordered and recorded, how experts are used and how courts weigh evidence. Its search and seizure articles say nothing specific about computers or electronic data, so digital search and seizure follow these general rules.",
-   "ar": "هو قانون الإجراءات الجزائية في الكويت إذ يحدد من يحقق وكيف يُؤمر بالتفتيش والضبط ويُوثّقان وكيف يُستعان بالخبراء وكيف تزن المحاكم الأدلة غير أن مواد التفتيش والضبط لا تذكر الحاسوب ولا البيانات الإلكترونية فيخضع التفتيش الرقمي لهذه القواعد العامة."
+   "ar": "قانون الإجراءات الجزائية في الكويت، يحدد من يحقق، وكيف يؤمر بالتفتيش والضبط ويوثقان، وكيف يستعان بالخبراء، وكيف تزن المحاكم الأدلة، غير أن مواد التفتيش والضبط لا تذكر الحاسوب ولا البيانات الإلكترونية، ولذلك يخضع التفتيش الرقمي لهذه القواعد العامة."
   },
   "notes_en": [
    "Article 9 gives the Public Prosecution investigation and prosecution powers for felonies, and police investigators those powers for misdemeanours.",
@@ -120,7 +120,7 @@
   },
   "summary": {
    "en": "Kuwait's general evidence law for civil and commercial cases. The Electronic Transactions Law refers questions about authenticating electronic records back to it, so it shapes how a court treats printouts, official records and expert assisted inspections in civil disputes.",
-   "ar": "هو قانون الإثبات العام في القضايا المدنية والتجارية ويحيل إليه قانون المعاملات الإلكترونية مسائل التحقق من صحة السجلات الإلكترونية لذا يحدد كيف تتعامل المحكمة مع المطبوعات والسجلات الرسمية والمعاينة بمساعدة الخبراء في النزاعات المدنية."
+   "ar": "قانون الإثبات العام في القضايا المدنية والتجارية، ويحيل إليه قانون المعاملات الإلكترونية مسائل التحقق من صحة السجلات الإلكترونية، ولذلك يحدد كيف تتعامل المحكمة مع المطبوعات والسجلات الرسمية والمعاينة بمساعدة الخبراء في النزاعات المدنية."
   },
   "notes_en": [
    "Article 9 makes an official document binding on everyone as to what its author recorded within their duties, unless it is proven forged by the legal procedure.",
@@ -147,7 +147,7 @@
   },
   "summary": {
    "en": "Background only. The general Penal Code still matters because the cybercrime law keeps its harsher penalties and applies some of its general rules, and traditional offences such as forgery and fraud can be charged alongside IT crimes.",
-   "ar": "يُذكر للخلفية فقط لأن قانون الجرائم الإلكترونية يحتفظ بعقوباته الأشد ويطبق بعض قواعده العامة ولأن الجرائم التقليدية كالتزوير والاحتيال قد يُتهم بها الشخص إلى جانب جرائم تقنية المعلومات."
+   "ar": "مذكور هنا للخلفية فقط، لأن قانون الجرائم الإلكترونية يحتفظ بعقوباته الأشد ويطبق بعض قواعده العامة، ولأن الجرائم التقليدية كالتزوير والاحتيال قد يتهم بها الشخص إلى جانب جرائم تقنية المعلومات."
   },
   "notes_en": [
    "Article 16 of Law No. 63 of 2015 keeps any harsher penalty set by the Penal Code or another law.",
@@ -173,7 +173,7 @@
   },
   "summary": {
    "en": "Criminalises abusive use of phones, including secret photos and recordings, and controls wiretapping equipment. It matters when the evidence is a recording or image made with a phone, or when interception is involved.",
-   "ar": "يجرّم إساءة استخدام الهاتف ومنها التصوير والتسجيل خلسة وينظم أجهزة التنصت لذا يهم الفاحص حين يكون الدليل تسجيلاً أو صورة التُقطت بالهاتف أو حين يوجد اعتراض للاتصالات."
+   "ar": "يجرم إساءة استخدام الهاتف، ومنها التصوير والتسجيل خلسة، وينظم أجهزة التنصت، ولذلك يهم الفاحص حين يكون الدليل تسجيلا أو صورة ملتقطة بالهاتف، أو حين يوجد اعتراض للاتصالات."
   },
   "notes_en": [
    "Article 1 bis punishes photographing or recording people without consent through telecom devices and spreading such material, with harsher penalties where violence or blackmail is involved.",
@@ -195,11 +195,11 @@
   "type": "regulation",
   "title": {
    "en": "CITRA Data Privacy Protection Regulation (Decision No. 26 of 2024, replacing Decision No. 42 of 2021)",
-   "ar": "لائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات وتقنية المعلومات بالقرار رقم 26 لسنة 2024 بدلاً من القرار رقم 42 لسنة 2021"
+   "ar": "لائحة حماية خصوصية البيانات الصادرة عن هيئة الاتصالات وتقنية المعلومات بالقرار رقم 26 لسنة 2024 بدلا من القرار رقم 42 لسنة 2021"
   },
   "summary": {
    "en": "CITRA's data protection rules for licensed communications and IT service providers. They set consent, purpose and security duties and a 24 hour breach notification duty, so a provider's incident timeline and notices become part of the evidence in a breach investigation.",
-   "ar": "هي قواعد حماية البيانات لمقدمي خدمات الاتصالات وتقنية المعلومات المرخصين وتفرض واجبات الموافقة وتحديد الغرض والأمان وواجب الإبلاغ عن الاختراق خلال 24 ساعة فيصبح الخط الزمني للحادثة لدى مقدم الخدمة وإشعاراته جزءاً من الأدلة في التحقيق."
+   "ar": "قواعد حماية البيانات لمقدمي خدمات الاتصالات وتقنية المعلومات المرخصين، وتفرض واجبات الموافقة وتحديد الغرض والأمان وواجب الإبلاغ عن الاختراق خلال 24 ساعة، فيصبح الخط الزمني للحادثة لدى مقدم الخدمة وإشعاراته جزءا من الأدلة في التحقيق."
   },
   "notes_en": [
    "Decision No. 42 of 2021 was approved by the CITRA Board on 28 March 2021 and took effect on publication on 4 April 2021.",
@@ -226,7 +226,7 @@
   },
   "summary": {
    "en": "Creates Kuwait's National Cyber Security Center as the national cybersecurity body. Its powers to classify incidents, direct response teams and investigate threats shape how government and critical sector incidents are handled and documented.",
-   "ar": "ينشئ المركز الوطني للأمن السيبراني جهةً وطنية للأمن السيبراني في الكويت وتحدد صلاحياته في تصنيف الحوادث وتوجيه فرق الاستجابة والتحقيق في التهديدات طريقة التعامل مع حوادث الجهات الحكومية والقطاعات الحيوية وتوثيقها."
+   "ar": "ينشئ المركز الوطني للأمن السيبراني جهة وطنية للأمن السيبراني في الكويت، وتحدد صلاحياته في تصنيف الحوادث وتوجيه فرق الاستجابة والتحقيق في التهديدات طريقة التعامل مع حوادث الجهات الحكومية والقطاعات الحيوية وتوثيقها."
   },
   "notes_en": [
    "Article 2 creates the center as a body supervised by the minister designated by the Council of Ministers.",
@@ -252,7 +252,7 @@
   },
   "summary": {
    "en": "A mandatory minimum cybersecurity baseline issued by the National Cyber Security Center. It aims to raise readiness to detect, respond to and recover from incidents across government and critical sectors, which shapes what logs and records exist when an incident is investigated.",
-   "ar": "هي حد أدنى إلزامي للأمن السيبراني يصدره المركز الوطني للأمن السيبراني ويرفع جاهزية الجهات الحكومية والحيوية لاكتشاف الحوادث والاستجابة لها والتعافي منها وهذا يحدد ما يوجد من سجلات وقيود حين يُحقَّق في حادثة."
+   "ar": "حد أدنى إلزامي للأمن السيبراني يصدره المركز الوطني للأمن السيبراني، ويرفع جاهزية الجهات الحكومية والحيوية لاكتشاف الحوادث والاستجابة لها والتعافي منها، وهذا يحدد ما يوجد من سجلات وقيود حين يجري التحقيق في حادثة."
   },
   "notes_en": [
    "Issued by the NCSC as Decision No. 2 of 2026 on 5 April 2026 and published in Kuwait Al Youm under Decree No. 37 of 2022.",
@@ -279,7 +279,7 @@
   },
   "summary": {
    "en": "The Central Bank of Kuwait's cyber and operational resilience rules for the institutions it regulates. It is unusually specific on digital forensics, with chain of custody, hashing and logging of forensic work, and very short deadlines for reporting incidents to the regulator.",
-   "ar": "هو قواعد بنك الكويت المركزي للمرونة السيبرانية والتشغيلية للمؤسسات الخاضعة لرقابته ويتميز بالتفصيل في التحليل الجنائي الرقمي إذ يتناول سلسلة الحيازة وحساب البصمات وتسجيل أعمال الفحص ومهلاً قصيرة جداً لإبلاغ الجهة الرقابية بالحوادث."
+   "ar": "قواعد بنك الكويت المركزي للمرونة السيبرانية والتشغيلية في المؤسسات الخاضعة لرقابته، وهي مفصلة في التحقيق الرقمي أكثر من المعتاد، إذ تتناول سلسلة الحيازة وحساب البصمات وتسجيل أعمال الفحص، ومهلا قصيرة جدا لإبلاغ الجهة الرقابية بالحوادث."
   },
   "notes_en": [
    "Version 1.0 was first released on 3 December 2025 and builds on the central bank's 2020 Cybersecurity Framework.",
@@ -307,7 +307,7 @@
   },
   "summary": {
    "en": "Kuwait's AML and CFT law. Its record keeping rule means due diligence and transaction records must exist for at least five years, which gives investigators a dependable trail to request.",
-   "ar": "هو قانون مكافحة غسل الأموال وتمويل الإرهاب في الكويت ويوجب الاحتفاظ بسجلات العناية الواجبة والمعاملات خمس سنوات على الأقل فيجد المحققون أثراً موثوقاً يمكن طلبه."
+   "ar": "قانون مكافحة غسل الأموال وتمويل الإرهاب في الكويت، ويوجب الاحتفاظ بسجلات العناية الواجبة والمعاملات خمس سنوات على الأقل، فيجد المحققون أثرا موثوقا يمكن طلبه."
   },
   "notes_en": [
    "Article 11 requires financial institutions and designated non-financial businesses and professions to keep records and make them available to competent authorities.",
@@ -333,7 +333,7 @@
   },
   "summary": {
    "en": "A Court of Cassation principle, published in the Ministry of Justice's annotated criminal procedure code, applying ordinary search and seizure rules to computers and discs. It is a useful reference because the procedure code has no computer specific search provisions.",
-   "ar": "هو مبدأ لمحكمة التمييز منشور في قانون الإجراءات الجزائية المشروح الصادر عن وزارة العدل يطبق قواعد التفتيش والضبط العادية على الحواسيب والأقراص لذا يفيد مرجعاً لأن قانون الإجراءات يخلو من نصوص خاصة بتفتيش الحاسوب."
+   "ar": "مبدأ لمحكمة التمييز منشور في قانون الإجراءات الجزائية المشروح الصادر عن وزارة العدل، يطبق قواعد التفتيش والضبط العادية على الحواسيب والأقراص، وهو مرجع مفيد لأن قانون الإجراءات يخلو من نصوص خاصة بتفتيش الحاسوب."
   },
   "notes_en": [
    "The court upheld the seizure of computers, CDs and floppy disks found with the appellants and the examination of the files on them.",
@@ -359,7 +359,7 @@
   },
   "summary": {
    "en": "Shows how Kuwaiti courts treat expert reports, including those by technical experts from outside the Ministry of Justice Experts Department. The court has the final word on an expert's findings, so a forensic report must be clear enough to persuade it.",
-   "ar": "يبين كيف تتعامل المحاكم الكويتية مع تقارير الخبراء ومنها تقارير الخبراء الفنيين من خارج إدارة الخبراء بوزارة العدل ولأن للمحكمة الكلمة الأخيرة في ما ينتهي إليه الخبير يجب أن يكون التقرير الجنائي واضحاً بما يكفي لإقناعها."
+   "ar": "يبين كيف تتعامل المحاكم الكويتية مع تقارير الخبراء، ومنها تقارير الخبراء الفنيين من خارج إدارة الخبراء بوزارة العدل، وللمحكمة الكلمة الأخيرة فيما ينتهي إليه الخبير، لذلك يجب أن يكون التقرير الجنائي واضحا بما يكفي لإقناعها."
   },
   "notes_en": [
    "Article 4 (second paragraph) of Decree-Law No. 40 of 1980 on expertise requires an expert appointed from outside the Experts Department or the experts roster to take an oath before the court or the urgent matters judge before starting.",
@@ -385,7 +385,7 @@
   },
   "summary": {
    "en": "Saudi Arabia's core cybercrime law. It lists offences from interception and unlawful access to fraud and data destruction, and assigns investigation, prosecution and technical support roles.",
-   "ar": "هو النظام الأساسي للجرائم المعلوماتية في المملكة العربية السعودية ويعدد الجرائم من التنصت والدخول غير المشروع إلى الاحتيال وإتلاف البيانات ويوزع أدوار التحقيق والادعاء والدعم الفني."
+   "ar": "النظام الأساسي للجرائم المعلوماتية في المملكة العربية السعودية، ويعدد الجرائم من التنصت والدخول غير المشروع إلى الاحتيال وإتلاف البيانات، ويوزع أدوار التحقيق والادعاء والدعم الفني."
   },
   "notes_en": [
    "Article 3 punishes interception of data sent over a network or computer without legitimate authorisation, among other offences, with up to one year in prison and a fine up to SAR 500,000.",
@@ -412,7 +412,7 @@
   },
   "summary": {
    "en": "Saudi Arabia's evidence law for civil and commercial cases, with a full part on digital evidence. It treats digital evidence like writing and sets rules on originals, extracts and verification that map directly onto forensic reporting.",
-   "ar": "هو نظام الإثبات في القضايا المدنية والتجارية في المملكة العربية السعودية وفيه باب كامل للدليل الرقمي يعامله معاملة الكتابة ويضع قواعد للأصل والمستخرجات والتحقق تتطابق مع طريقة كتابة التقرير الجنائي."
+   "ar": "نظام الإثبات في القضايا المدنية والتجارية في المملكة العربية السعودية، وفيه باب كامل للدليل الرقمي يعامله معاملة الكتابة، ويضع قواعد للأصل والمستخرجات والتحقق تتطابق مع طريقة كتابة التقرير الجنائي."
   },
   "notes_en": [
    "Article 53 defines digital evidence as evidence derived from data generated, issued, delivered, stored or communicated by digital means and retrievable in a comprehensible form.",
@@ -439,7 +439,7 @@
   },
   "summary": {
    "en": "The NCA's baseline controls for government bodies and critical infrastructure operators. They require incident reporting to the NCA and minimum log retention, both of which decide what evidence exists after an incident.",
-   "ar": "هي الضوابط الأساسية التي تصدرها الهيئة للجهات الحكومية ومشغلي البنية التحتية الحيوية وتوجب إبلاغ الهيئة بالحوادث والاحتفاظ بالسجلات حداً أدنى وكلاهما يحدد ما يبقى من أدلة بعد الحادثة."
+   "ar": "الضوابط الأساسية التي تصدرها الهيئة للجهات الحكومية ومشغلي البنية التحتية الحيوية، وتوجب إبلاغ الهيئة بالحوادث وحدا أدنى لمدة الاحتفاظ بالسجلات، وكلاهما يحدد ما يبقى من أدلة بعد الحادثة."
   },
   "notes_en": [
    "Applies to government agencies and their affiliated companies and entities inside and outside the Kingdom, and to private entities that own, operate or host Critical National Infrastructure.",
@@ -466,7 +466,7 @@
   },
   "summary": {
    "en": "Saudi Arabia's general data protection law, supervised by SDAIA. Its breach notification duty starts a 72 hour clock that shapes incident response and early evidence collection.",
-   "ar": "هو النظام العام لحماية البيانات في المملكة العربية السعودية تحت إشراف الهيئة السعودية للبيانات والذكاء الاصطناعي ويبدأ واجب الإبلاغ عن الاختراق فيه مهلة 72 ساعة تشكّل الاستجابة للحادثة وجمع الأدلة المبكر."
+   "ar": "النظام العام لحماية البيانات في المملكة العربية السعودية تحت إشراف الهيئة السعودية للبيانات والذكاء الاصطناعي، ومع واجب الإبلاغ عن الاختراق فيه تبدأ مهلة 72 ساعة تؤثر في الاستجابة للحادثة وجمع الأدلة المبكر."
   },
   "notes_en": [
    "Issued 16 September 2021, amended 27 March 2023, in force from 14 September 2023, with enforcement from 14 September 2024 after a one year transition.",
@@ -493,7 +493,7 @@
   },
   "summary": {
    "en": "The UAE's cybercrime law. It defines digital evidence, criminalises tampering with it, and gives evidence extracted from electronic devices the same force as physical forensic evidence in criminal cases.",
-   "ar": "هو قانون الجرائم الإلكترونية في الإمارات العربية المتحدة ويعرّف الدليل الرقمي ويجرّم العبث به ويمنح الدليل المستخرج من الأجهزة الإلكترونية حجية الدليل الجنائي المادي في القضايا الجزائية."
+   "ar": "قانون الجرائم الإلكترونية في الإمارات العربية المتحدة، يحدد معنى الدليل الرقمي ويجرم العبث به، ويمنح الدليل المستخرج من الأجهزة الإلكترونية حجية الدليل الجنائي المادي في القضايا الجزائية."
   },
   "notes_en": [
    "Article 1 defines digital evidence as electronic information with probative value that is stored, transmitted, extracted or derived from computers or networks and can be gathered and analysed with special tools.",
@@ -520,7 +520,7 @@
   },
   "summary": {
    "en": "The UAE civil and commercial evidence law. A dedicated part on electronic evidence sets what counts, how formal and informal electronic evidence are weighed, and the value of extracts.",
-   "ar": "هو قانون الإثبات المدني والتجاري في الإمارات وفيه باب مخصص للدليل الإلكتروني يحدد ما يُعد دليلاً وكيف يُوزن الدليل الإلكتروني الرسمي وغير الرسمي وما قيمة المستخرجات."
+   "ar": "قانون الإثبات المدني والتجاري في الإمارات، وفيه باب مخصص للدليل الإلكتروني يحدد ما يعد دليلا، وكيف يوزن الدليل الإلكتروني الرسمي وغير الرسمي، وما قيمة المستخرجات."
   },
   "notes_en": [
    "Article 53 defines electronic evidence as evidence derived from data or information generated, stored, extracted or copied electronically.",
@@ -547,7 +547,7 @@
   },
   "summary": {
    "en": "The UAE federal data protection law. Its breach reporting article requires the controller to send details and documents of the breach, which overlap with incident and forensic records.",
-   "ar": "هو قانون حماية البيانات الاتحادي في الإمارات وتوجب مادة الإبلاغ عن الاختراق فيه أن يرسل المتحكم تفاصيل الاختراق ومستنداته وهي تتداخل مع سجلات الحادثة والفحص الجنائي."
+   "ar": "قانون حماية البيانات الاتحادي في الإمارات، وتوجب مادة الإبلاغ عن الاختراق فيه أن يرسل المتحكم تفاصيل الاختراق ومستنداته، وهي تتداخل مع سجلات الحادثة والفحص الجنائي."
   },
   "notes_en": [
    "Article 9 requires the controller, on becoming aware of a breach that may harm privacy, confidentiality or security, to notify the regulator with the nature, causes and approximate number of records, expected effects, corrective measures and documents of the breach.",
@@ -574,7 +574,7 @@
   },
   "summary": {
    "en": "Qatar's cybercrime law, with a full procedural chapter on electronic evidence, preservation and service provider duties. It is one of the most examiner friendly texts in the GCC.",
-   "ar": "هو قانون الجرائم الإلكترونية في دولة قطر وفيه فصل إجرائي كامل للدليل الإلكتروني وحفظه وواجبات مقدمي الخدمة لذا يُعد من أكثر النصوص الخليجية عوناً للفاحص."
+   "ar": "قانون الجرائم الإلكترونية في دولة قطر، وفيه فصل إجرائي كامل للدليل الإلكتروني وحفظه وواجبات مقدمي الخدمة، وهو من أكثر النصوص الخليجية عونا للفاحص."
   },
   "notes_en": [
    "Article 14 lets the Public Prosecution, or an officer it authorises, search people, places and information systems under a reasoned and specific warrant that can be renewed.",
@@ -601,7 +601,7 @@
   },
   "summary": {
    "en": "Qatar's personal data law. It requires controllers to notify both the regulator and the individual of serious breaches, which drives early incident triage and evidence capture.",
-   "ar": "هو قانون البيانات الشخصية في دولة قطر ويوجب على المتحكم إبلاغ الجهة المختصة والفرد معاً بالاختراقات الجسيمة وهذا يدفع إلى الفرز المبكر للحادثة وحفظ الأدلة."
+   "ar": "قانون البيانات الشخصية في دولة قطر، ويوجب على المتحكم إبلاغ الجهة المختصة والفرد معا بالاختراقات الجسيمة، وهذا يدفع إلى الفرز المبكر للحادثة وحفظ الأدلة."
   },
   "notes_en": [
    "Issued 3 November 2016, with Article 30 giving those it covers six months from entry into force to comply.",
@@ -627,7 +627,7 @@
   },
   "summary": {
    "en": "Qatar's national cybersecurity agency coordinates incident handling and issues national standards. Its 2025 framework sets the stages for handling incidents of national significance, including investigation.",
-   "ar": "تنسق الوكالة الوطنية للأمن السيبراني في قطر التعامل مع الحوادث وتصدر المعايير الوطنية ويحدد إطارها لعام 2025 مراحل التعامل مع الحوادث ذات الأهمية الوطنية ومنها التحقيق."
+   "ar": "تنسق الوكالة الوطنية للأمن السيبراني في قطر التعامل مع الحوادث وتصدر المعايير الوطنية، ويحدد إطارها لعام 2025 مراحل التعامل مع الحوادث ذات الأهمية الوطنية ومنها التحقيق."
   },
   "notes_en": [
    "The agency was created by Amiri Decision No. 1 of 2021 to unify efforts to secure Qatar's cyberspace.",
@@ -654,7 +654,7 @@
   },
   "summary": {
    "en": "Bahrain's cybercrime law. Its procedural chapter provides Budapest style tools: expedited preservation, production orders, computer search, seizure and real time collection.",
-   "ar": "هو قانون الجرائم الإلكترونية في مملكة البحرين وفي فصله الإجرائي أدوات على نهج اتفاقية بودابست منها الحفظ العاجل وأوامر التقديم وتفتيش الحاسوب والضبط والجمع الآني."
+   "ar": "قانون الجرائم الإلكترونية في مملكة البحرين، وفي فصله الإجرائي أدوات على نهج اتفاقية بودابست، منها الحفظ العاجل وأوامر التقديم وتفتيش الحاسوب والضبط والجمع الآني."
   },
   "notes_en": [
    "Article 12 lets the Public Prosecution order urgent preservation of specific data, including traffic data, for up to 90 days, extendable by the High Criminal Court in chambers by up to another 90 days in total, and lets it order the recipient to keep the order confidential.",
@@ -682,7 +682,7 @@
   },
   "summary": {
    "en": "Bahrain's data protection law, supervised by the Personal Data Protection Authority. A 2022 resolution added a 72 hour breach notification duty.",
-   "ar": "هو قانون حماية البيانات في البحرين تحت إشراف هيئة حماية البيانات الشخصية وأضاف قرار صدر في 2022 واجب الإبلاغ عن الاختراق خلال 72 ساعة."
+   "ar": "قانون حماية البيانات في البحرين تحت إشراف هيئة حماية البيانات الشخصية، وأضاف قرار صدر في 2022 واجب الإبلاغ عن الاختراق خلال 72 ساعة."
   },
   "notes_en": [
    "Issued 12 July 2018 and in force from 1 August 2019.",
@@ -708,7 +708,7 @@
   },
   "summary": {
    "en": "Oman's new cybercrime law, in force since June 2026. It defines digital evidence, gives the ministry a route to obtain data under judicial order, and makes hiding or tampering with digital evidence a crime.",
-   "ar": "هو قانون الجرائم الإلكترونية الجديد في سلطنة عُمان النافذ منذ يونيو 2026 ويعرّف الدليل الرقمي ويمنح الوزارة طريقاً للحصول على البيانات بأمر قضائي ويجرّم إخفاء الدليل الرقمي أو العبث به."
+   "ar": "قانون الجرائم الإلكترونية الجديد في سلطنة عمان، النافذ منذ يونيو 2026، يحدد معنى الدليل الرقمي، ويمنح الوزارة طريقا للحصول على البيانات بأمر قضائي، ويجرم إخفاء الدليل الرقمي أو العبث به."
   },
   "notes_en": [
    "Article 1 defines digital evidence as any electronic data or information with probative value that is stored, transmitted or extracted from an information system or IT means.",
@@ -732,11 +732,11 @@
   "type": "law",
   "title": {
    "en": "Royal Decree No. 12/2011 issuing the Cyber Crime Law (repealed)",
-   "ar": "المرسوم السلطاني رقم 12/2011 بإصدار قانون مكافحة جرائم تقنية المعلومات وهو ملغى"
+   "ar": "المرسوم السلطاني رقم 12/2011 بإصدار قانون مكافحة جرائم تقنية المعلومات (ملغى)"
   },
   "summary": {
    "en": "Oman's earlier cybercrime law. It was repealed in June 2026 but remains relevant to older cases and to research written before the change.",
-   "ar": "هو قانون الجرائم الإلكترونية السابق في عُمان وقد أُلغي في يونيو 2026 لكنه يبقى مهماً للقضايا الأقدم وللبحوث المكتوبة قبل التغيير."
+   "ar": "قانون الجرائم الإلكترونية السابق في عمان، وقد ألغي في يونيو 2026، لكنه يبقى مهما للقضايا الأقدم وللبحوث المكتوبة قبل التغيير."
   },
   "notes_en": [
    "Issued 6 February 2011, published in Official Gazette No. 929 on 15 February 2011, and in force the day after publication.",
@@ -761,7 +761,7 @@
   },
   "summary": {
    "en": "Oman's data protection law, supervised by the Ministry of Transport, Communications and Information Technology. Its breach duty and the 72 hour rule in its executive regulation shape incident response.",
-   "ar": "هو قانون حماية البيانات في عُمان تحت إشراف وزارة النقل والاتصالات وتقنية المعلومات ويشكّل واجب الإبلاغ عن الاختراق فيه وقاعدة 72 ساعة في لائحته التنفيذية طريقة الاستجابة للحوادث."
+   "ar": "قانون حماية البيانات في عمان تحت إشراف وزارة النقل والاتصالات وتقنية المعلومات، ويحدد واجب الإبلاغ عن الاختراق فيه، ومعه قاعدة 72 ساعة في لائحته التنفيذية، شكل الاستجابة للحوادث."
   },
   "notes_en": [
    "Issued 9 February 2022, published in Official Gazette No. 1429 on 13 February 2022, and set to take effect one year after issuance.",
@@ -787,7 +787,7 @@
   },
   "summary": {
    "en": "The core international guideline for first responders handling potential digital evidence. Examiners cite it to show that seizure, imaging and preservation followed a recognised method.",
-   "ar": "هو الإرشاد الدولي الأساسي للمستجيبين الأوائل الذين يتعاملون مع أدلة رقمية محتملة ويستشهد به الفاحص ليبين أن الضبط والتصوير الجنائي والحفظ اتبعت منهجاً معترفاً به."
+   "ar": "الإرشاد الدولي الأساسي للمستجيبين الأوائل الذين يتعاملون مع أدلة رقمية محتملة، ويستشهد به الفاحص ليبين أن الضبط والتصوير الجنائي والحفظ اتبعت منهجا معترفا به."
   },
   "notes_en": [
    "Covers identification, collection, acquisition and preservation of potential digital evidence.",
@@ -813,7 +813,7 @@
   },
   "summary": {
    "en": "Three companion standards to ISO/IEC 27037. They cover validating investigative methods, analysing and interpreting digital evidence, and the overall incident investigation process.",
-   "ar": "هي ثلاثة معايير مرافقة للمعيار ISO/IEC 27037 تغطي التحقق من صحة أساليب التحقيق وتحليل الأدلة الرقمية وتفسيرها وعملية التحقيق في الحوادث كاملة."
+   "ar": "ثلاثة معايير مرافقة للمعيار ISO/IEC 27037، تشمل التحقق من صحة أساليب التحقيق، وتحليل الأدلة الرقمية وتفسيرها، وعملية التحقيق في الحوادث كاملة."
   },
   "notes_en": [
    "ISO/IEC 27041:2015 guides assuring that investigative methods are fit for purpose, including validation and the use of vendor and third party testing.",
@@ -835,11 +835,11 @@
   "type": "framework",
   "title": {
    "en": "NIST SP 800-86 (Guide to Integrating Forensic Techniques into Incident Response) and SP 800-101 Rev. 1 (Guidelines on Mobile Device Forensics)",
-   "ar": "دليلا NIST SP 800-86 لدمج تقنيات التحليل الجنائي في الاستجابة للحوادث وSP 800-101 Rev 1 لإرشادات التحليل الجنائي للأجهزة المحمولة"
+   "ar": "دليلا NIST SP 800-86 لدمج تقنيات التحقيق الرقمي في الاستجابة للحوادث وSP 800-101 Rev 1 لإرشادات فحص الأجهزة المحمولة"
   },
   "summary": {
    "en": "Two widely cited NIST guides. SP 800-86 places forensics inside incident response, and SP 800-101 Rev. 1 covers recovering evidence from mobile devices under forensically sound conditions.",
-   "ar": "هما دليلان واسعا الاستشهاد إذ يضع SP 800-86 التحليل الجنائي داخل الاستجابة للحوادث ويغطي SP 800-101 Rev 1 استرجاع الأدلة من الأجهزة المحمولة في ظروف سليمة جنائياً."
+   "ar": "دليلان يكثر الاستشهاد بهما، يضع SP 800-86 التحقيق الرقمي داخل الاستجابة للحوادث، ويشرح SP 800-101 Rev 1 استرجاع الأدلة من الأجهزة المحمولة في ظروف سليمة جنائيا."
   },
   "notes_en": [
    "SP 800-86, published August 2006, describes a four phase process of collection, examination, analysis and reporting.",
@@ -865,7 +865,7 @@
   },
   "summary": {
    "en": "Practitioner best practice documents from the Scientific Working Group on Digital Evidence. They are often cited for acquisition and collection steps.",
-   "ar": "هي وثائق أفضل الممارسات العملية الصادرة عن مجموعة العمل العلمية للأدلة الرقمية ويُستشهد بها كثيراً في خطوات الحصول على الأدلة وجمعها."
+   "ar": "وثائق عملية لأفضل الممارسات تصدرها مجموعة العمل العلمية للأدلة الرقمية، ويكثر الاستشهاد بها في خطوات الحصول على الأدلة وجمعها."
   },
   "notes_en": [
    "17-F-002 version 2.1 (5 August 2025) covers preparation, triage, physical, logical and live acquisition, forensic boot media, targeted collection, verification, documentation and preservation.",
@@ -891,7 +891,7 @@
   },
   "summary": {
    "en": "The main international treaty on cybercrime and electronic evidence. No GCC state is a party, signatory or invitee, which affects cross border evidence requests to and from the Gulf.",
-   "ar": "هي المعاهدة الدولية الرئيسية للجريمة الإلكترونية والدليل الإلكتروني وليست أي دولة خليجية طرفاً فيها ولا موقعة عليها ولا مدعوة إليها وهذا يؤثر في طلبات الأدلة العابرة للحدود من الخليج وإليه."
+   "ar": "المعاهدة الدولية الرئيسية للجريمة الإلكترونية والدليل الإلكتروني، وليست أي دولة خليجية طرفا فيها ولا موقعة عليها ولا مدعوة إليها، وهذا يؤثر في طلبات الأدلة العابرة للحدود من الخليج العربي وإليه."
   },
   "notes_en": [
    "Opened for signature in Budapest on 23 November 2001 and in force since 1 July 2004.",
@@ -918,7 +918,7 @@
   },
   "summary": {
    "en": "The Arab League's cybercrime treaty and the regional counterpart to the Budapest Convention. Kuwait ratified it, and its procedural articles explain the preservation and search tools found in several Gulf laws.",
-   "ar": "هي معاهدة جامعة الدول العربية للجرائم الإلكترونية ونظيرة اتفاقية بودابست في المنطقة وقد صادقت عليها الكويت وتفسر موادها الإجرائية أدوات الحفظ والتفتيش الموجودة في عدد من القوانين الخليجية."
+   "ar": "معاهدة جامعة الدول العربية للجرائم الإلكترونية ونظيرة اتفاقية بودابست في المنطقة، وقد صادقت عليها الكويت، وتفسر موادها الإجرائية أدوات الحفظ والتفتيش الموجودة في عدد من القوانين الخليجية."
   },
   "notes_en": [
    "Signed in Cairo on 21 December 2010, with ratifications deposited with the General Secretariat of the League of Arab States.",

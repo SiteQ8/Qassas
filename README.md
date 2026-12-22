@@ -1,33 +1,33 @@
-<div align="center">
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Qassas">
+  </picture>
+</p>
+<!-- /logo -->
 
-<img src="docs/media/scenes/01-hero-tracker-sm.jpg" alt="A Kuwaiti tracker reads footprints in the sand at dawn" width="672">
+# Qassas (قصاص)
 
-# قصّاص Qassas
+Qassas is a course in digital forensics and incident response for Kuwait and the Gulf, in Arabic and English, with
+labs that run in the browser, a practice case and a toolkit in Python. It is named after the *qassas al-athar*, the
+trackers of Kuwait and Arabia who read a single footprint and knew who had passed, how fast and how long ago.
 
-**Read the trace. Prove every step.**
+The site is https://qassas.3li.info/ and the Arabic part of this page is [below](#العربية).
 
-Open digital forensics and incident response education for Kuwait and the Gulf, in Arabic and English.
+![The front page of Qassas](docs/about/shot-en.webp)
 
-[qassas.3li.info](https://qassas.3li.info) · [العربية](#العربية)
-
-</div>
-
-Qassas is named after the *qassas al-athar*, the trackers of Kuwait and Arabia who read a single footprint
-and knew who had passed, how fast and how long ago. It teaches the same patience for the digital trail:
-
-- **15 bilingual modules**, about 38 hours, from first principles to the expert report, each with a lesson,
-  steps, common mistakes, a note on Kuwaiti law and a quiz.
+- **15 modules**, about 38 hours, from first principles to the expert report. Each has a lesson, steps, common
+  mistakes, a note on Kuwaiti law and a quiz.
 - **A practice case** built from synthetic evidence: a phishing email, a leaked tender and a morning of logs,
-  shortcuts, browser history and network traffic to reconstruct. Twelve questions, graded by hash.
-- **Six labs that run in the browser**: fingerprints, file signatures, photo metadata with the nearest
-  Kuwaiti area, a custody log you can break, the case timeline and the case check.
-- **A toolkit** in Python with no dependencies that does everything the site teaches, and an **MCP server**
-  so AI assistants can use the same tools, read only.
-- **A legal register** of 35 laws, rulings and standards across Kuwait, the GCC and international bodies,
-  each linked to its source.
-- **An explainer video** in Arabic and English, made with Higgsfield and narrated with ElevenLabs.
-
-<p align="center"><img src="docs/media/scenes/poster-06-timeline-sm.jpg" alt="One timeline for every source" width="560"></p>
+  shortcuts, browser history and network traffic to reconstruct, with twelve questions graded by hash.
+- **Six labs in the browser**: fingerprints, file signatures, photo metadata with the nearest Kuwaiti area, a custody
+  log you can break, the case timeline and the case check.
+- **A toolkit** in Python with no dependencies that does what the site teaches, and an **MCP server** through which AI
+  assistants can use the same tools, read only.
+- **A legal register** of 35 laws, rulings and standards across Kuwait, the GCC and international bodies, each linked
+  to its source.
+- **An explainer video** in Arabic and English, with captions.
 
 ## Quick start
 
@@ -38,7 +38,7 @@ qassas manifest verify qassas-case-01/manifest.json --root qassas-case-01/eviden
 qassas report qassas-case-01 --lang ar --out report-ar.md
 ```
 
-Or run it from a clone without installing: `python3 -m qassas --help`.
+It also runs from a clone without installing: `python3 -m qassas --help`.
 
 ## The toolkit
 
@@ -98,46 +98,40 @@ tools/explainer/   script, frames, narration and the builder for the explainer v
 tests/, test/      Python tests, browser parity tests and the browser test suite
 ```
 
-The rules the project holds itself to are tests, not conventions: every text exists in both languages, every
-number in English survives into Arabic, Arabic periods only close sentences, no Unicode dashes, generated files
-match their sources byte for byte, the practice case is reproducible byte for byte, the browser and Python give
-the same hashes and answers, and every page renders in both languages on a phone and a desktop without errors.
+The project's rules are written as tests: every text exists in both languages, every number in English is in the Arabic
+too, an Arabic period only closes a sentence, there are no long dashes, built files match their sources byte for byte,
+the practice case comes out the same every time, the browser and Python give the same hashes and answers, and every
+page opens in both languages on a phone and a desk without errors.
 
 ```sh
 python3 scripts/preflight.py
 ```
 
-## Author
+## Limits
 
-Ali AlEnezi is a senior security architect in Kuwait. He leads security architecture at the largest financial
-institution in the country, chairs the Cyber Risk and Security Committee serving Kuwait and the Gulf, served on
-the board of one of the largest information technology companies in Kuwait, and maintains a portfolio of open
-source security tools for the region.
-
-Code under the [MIT license](LICENSE). Lessons, images and narration under CC BY 4.0. See [NOTICE.md](NOTICE.md).
-
----
+- Every piece of evidence is synthetic. People, companies and domains are invented, domains end in `.example` and
+  addresses come from the documentation ranges.
+- The legal register is teaching material, not legal advice. Check the official gazette before relying on a provision.
+- The centres of the Kuwaiti areas are approximate, so confirm a location on a proper map before reporting it.
 
 <div dir="rtl">
 
 ## العربية
 
-# قصّاص
+قصاص دورة في التحقيق الرقمي والاستجابة للحوادث للكويت والخليج العربي، بالعربية والإنجليزية، ومعها مختبرات تعمل في المتصفح وقضية تدريبية ومجموعة أدوات بلغة Python.
 
-**اقرأ الأثر وأثبت كل خطوة**
+واسمه من قصاصي الأثر في الكويت والجزيرة العربية، الذين كانوا يقرؤون أثر القدم الواحدة فيعرفون من مر وبأي سرعة ومنذ متى.
 
-قصّاص منصة تعليمية مفتوحة للتحليل الجنائي الرقمي والاستجابة للحوادث في الكويت والخليج بالعربية والإنجليزية.
+![الصفحة الأولى في موقع قصاص](docs/about/shot-ar.webp)
 
-سُمّي المشروع على اسم قصّاصي الأثر في الكويت والجزيرة العربية الذين كانوا يقرؤون أثر القدم الواحد فيعرفون من مرّ وبأي سرعة ومنذ متى وهو يعلّم الصبر نفسه في تتبع الأثر الرقمي.
+- **خمس عشرة وحدة** في نحو 38 ساعة، من المبادئ الأولى إلى تقرير الخبير، وفي كل وحدة درس وخطوات وأخطاء شائعة وملاحظة عن القانون الكويتي واختبار قصير
+- **قضية تدريبية** على أدلة مصطنعة، فيها رسالة تصيد ومناقصة مسربة وصباح كامل من السجلات والاختصارات وسجل التصفح وحركة الشبكة، ومعها اثنا عشر سؤالا تصحح إجاباتها بالبصمات
+- **ستة مختبرات في المتصفح** للبصمات وتواقيع الملفات وبيانات الصور مع أقرب منطقة كويتية، وفيها سجل حيازة تستطيع كسره والخط الزمني للقضية والتحقق من إجاباتها
+- **مجموعة أدوات** بلغة Python لا تحتاج إلى حزم أخرى وتنفذ ما يعلمه الموقع، ومعها **خادم MCP** تستخدم به المساعدات الذكية الأدوات نفسها للقراءة فقط
+- **سجل قانوني** فيه 35 قانونا وحكما ومعيارا في الكويت ودول الخليج العربي والهيئات الدولية، ولكل منها رابط إلى مصدره
+- **فيديو تعريفي** بالعربية والإنجليزية مع ترجمة نصية
 
-- **خمس عشرة وحدة** بنحو 38 ساعة تبدأ من المبادئ الأولى وتنتهي بتقرير الخبير وفي كل وحدة درس وخطوات وأخطاء شائعة وملاحظة عن القانون الكويتي واختبار قصير
-- **قضية تدريبية** مبنية على أدلة مصطنعة فيها رسالة تصيد ومناقصة مسرّبة وصباح كامل من السجلات والاختصارات وسجل التصفح وحركة الشبكة ومعها اثنا عشر سؤالاً تُصحَّح بالبصمات
-- **ستة مختبرات تعمل في المتصفح** للبصمات وتواقيع الملفات وبيانات الصور مع أقرب منطقة كويتية وسجل حيازة يمكنك كسره والخط الزمني للقضية والتحقق من إجاباتها
-- **مجموعة أدوات** بلغة Python بلا اعتماديات تنفّذ كل ما يعلّمه الموقع ومعها **خادم MCP** يتيح للمساعدات الذكية استخدام الأدوات نفسها للقراءة فقط
-- **سجل قانوني** يضم 35 قانوناً وحكماً ومعياراً في الكويت ودول الخليج والهيئات الدولية وكل منها مرتبط بمصدره
-- **فيديو تعريفي** بالعربية والإنجليزية صُنع باستخدام Higgsfield وسُجّل صوته باستخدام ElevenLabs بصوت راوٍ كويتي
-
-### البدء السريع
+### التشغيل
 
 ```sh
 pipx install git+https://github.com/SiteQ8/Qassas
@@ -145,12 +139,55 @@ qassas lab make --out qassas-case-01
 qassas report qassas-case-01 --lang ar --out report-ar.md
 ```
 
-كل الأدلة في المختبرات مصطنعة فالأشخاص والشركات والنطاقات مختلقة وتنتهي النطاقات بـ .example وتأتي العناوين من النطاقات المخصصة للتوثيق.
+كل الأدلة مصطنعة، فالأشخاص والشركات والنطاقات مختلقة، وتنتهي النطاقات بـ `.example` وعناوين IP من المجموعات المخصصة للتوثيق.
 
-السجل القانوني مادة تعليمية وليس استشارة قانونية لذا راجع الجريدة الرسمية قبل الاعتماد على أي نص.
-
-### المؤلف
-
-علي العنزي مهندس معمارية أمن أول في الكويت يقود معمارية الأمن في أكبر مؤسسة مالية في البلاد ويرأس لجنة المخاطر والأمن السيبراني التي تخدم الكويت والخليج وكان عضواً في مجلس إدارة إحدى أكبر شركات تقنية المعلومات في الكويت ويرعى مجموعة من أدوات الأمن مفتوحة المصدر للمنطقة.
+والسجل القانوني مادة تعليمية وليس استشارة قانونية، فراجع الجريدة الرسمية قبل الاعتماد على أي نص.
 
 </div>
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+Qassas is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a law or a reporting deadline changes in a Gulf state, the register is corrected first, with its source, and the book is then checked against it. It adds:
+
+- A register of 35 laws, rulings and standards on digital evidence and breach reporting, each with its source (chapter 4, Laws, Regulations, and Standards)
+- A hash chained custody log the reader can break, to see how an edit gives itself away (chapter 7, Cryptography and Trust Infrastructure)
+- A full case on synthetic evidence for the reader to solve step by step, from the phishing email to the report (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+The [About page](https://qassas.3li.info/about/en/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+قصاص دورة في التحقيق الرقمي للطلاب والمحللين الجدد وفرق التقنية في الكويت والخليج العربي، ومعها مختبرات وقضية تدريبية ومجموعة أدوات.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين يتغير قانون أو مهلة إبلاغ في دولة خليجية يعدل السجل أولا ومعه المصدر، ثم يراجع عليه الكتاب.
+
+- سجل فيه 35 قانونا وحكما ومعيارا عن الدليل الرقمي والإبلاغ عن الاختراق، ولكل منها مصدره (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- سجل حيازة مسلسل بالبصمات يكسره القارئ بنفسه ليرى كيف ينكشف التعديل (الفصل 5، التشفير)
+- قضية كاملة على أدلة مصطنعة يحلها القارئ خطوة خطوة، من رسالة التصيد إلى التقرير (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+
+في [صفحة عن الأداة](https://qassas.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The lessons, images and narration are under CC BY 4.0, so they can be
+used in class with credit. See [NOTICE.md](NOTICE.md).

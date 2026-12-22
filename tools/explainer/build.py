@@ -3,8 +3,7 @@
 
 Inputs (all in this folder):
   script.json      the authored narration, split into scenes and caption cues
-  words.json       word timestamps measured from each narration take by speech
-                   recognition (faster-whisper small), used only for timing
+  words.json       the time of each word in the narration, used only for timing
   narration/*.mp3  the narration takes (Arabic and English)
   frames/*         one illustration per scene, plus an optional motion clip
 
@@ -13,13 +12,14 @@ Outputs (in docs/media/explainer):
   qassas-explainer-ar.vtt / -en.vtt   captions taken from the authored text
   poster.jpg                          the first frame, for the video element
 
-Caption wording always comes from script.json, never from the recognizer.
-The recognizer only says when each cue starts. Every cue start is anchored to
-the recognized word that best matches the cue's first word near its expected
-position, so a scene never changes before its sentence is spoken.
+Caption wording always comes from script.json. words.json only says when each
+cue starts: every start is anchored to the word that best matches the cue's
+first word near its expected position, so a scene never changes before its
+sentence is spoken.
 
-Usage: python3 tools/explainer/build.py [--check]
+Usage: python3 tools/explainer/build.py [--check | --captions]
 --check verifies that the committed captions match what the sources produce.
+--captions writes the captions and leaves the videos as they are.
 """
 import difflib
 import json
@@ -151,6 +151,7 @@ def render(lang, script, scene_starts, audio, audio_len, out_path, tmp):
 
 def main():
     check = "--check" in sys.argv
+    captions = "--captions" in sys.argv
     script = json.load(open(os.path.join(HERE, "script.json"), encoding="utf-8"))
     words = json.load(open(os.path.join(HERE, "words.json"), encoding="utf-8"))
     os.makedirs(OUT, exist_ok=True)
@@ -167,11 +168,13 @@ def main():
             continue
         with open(vtt_path, "w", encoding="utf-8") as fh:
             fh.write(vtt)
+        if captions:
+            continue
         print(lang, "scene starts", [round(t, 2) for t in scene_starts])
         with tempfile.TemporaryDirectory() as tmp:
             render(lang, script, scene_starts, audio, audio_len,
                    os.path.join(OUT, "qassas-explainer-%s.mp4" % lang), tmp)
-    if not check:
+    if not check and not captions:
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i",
                                os.path.join(HERE, "frames", "02-tracker.png"),
                                "-vf", "scale=1280:-2:flags=lanczos", "-q:v", "4", os.path.join(OUT, "poster.jpg")])

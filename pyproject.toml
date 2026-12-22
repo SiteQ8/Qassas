@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qassas"
 version = "1.0.0"
-description = "Qassas: open digital forensics education for Kuwait and the Gulf. A zero dependency toolkit, synthetic practice evidence and an MCP server"
+description = "Qassas: digital forensics education for Kuwait and the Gulf. A toolkit with no dependencies, synthetic practice evidence and an MCP server"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

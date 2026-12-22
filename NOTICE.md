@@ -10,16 +10,11 @@ The lessons, glossary, case text, images, video and narration are released under
 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 Credit "Qassas, Ali AlEnezi" with a link to https://qassas.3li.info when you reuse them.
 
-## How the media was made
+## The images, the video and its captions
 
-- Photographic scenes (`docs/media/scenes/01` to `12`) and the poster style key frames
-  (`tools/explainer/frames`) were generated with Higgsfield. The poster frames use the
-  Poster Vector explainer style, and one frame was animated with Higgsfield video.
-- The Arabic narration was voiced with ElevenLabs using a Kuwaiti narrator voice, and the
-  English narration with a documentary voice.
-- `tools/explainer/build.py` assembles both explainer videos and writes their captions from
-  `tools/explainer/script.json`. Caption wording comes from the authored script. Speech
-  recognition was used only to time each line.
+The scenes in `docs/media/scenes`, the frames in `tools/explainer/frames`, the explainer and its narration in Arabic
+and English were made for this project. `tools/explainer/build.py` puts both explainer videos together and writes
+their captions from `tools/explainer/script.json`.
 
 ## Practice evidence
 

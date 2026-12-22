@@ -110,15 +110,15 @@ def verify(entries):
 
 EXPLAIN = {
     "sequence": {"en": "an entry is missing or out of order",
-                 "ar": "يوجد قيد مفقود أو قيد في غير موضعه"},
+                 "ar": "قيد مفقود أو في غير موضعه"},
     "broken_link": {"en": "this entry does not point to the hash of the entry before it",
-                    "ar": "لا يشير هذا القيد إلى بصمة القيد الذي يسبقه"},
+                    "ar": "لا يشير هذا القيد إلى بصمة القيد الذي قبله"},
     "entry_altered": {"en": "this entry was changed after it was written",
-                      "ar": "عُدّل هذا القيد بعد كتابته"},
+                      "ar": "تغير هذا القيد بعد كتابته"},
     "time_reversed": {"en": "this entry is dated before the entry above it",
                       "ar": "تاريخ هذا القيد أسبق من تاريخ القيد الذي قبله"},
     "bad_time": {"en": "the time is missing or not ISO 8601",
                  "ar": "الوقت مفقود أو مكتوب بغير صيغة ISO 8601"},
     "item_hash_changed": {"en": "the item's SHA-256 differs from the first value recorded for it",
-                          "ar": "تختلف بصمة SHA-256 للدليل عن أول قيمة سُجّلت له"},
+                          "ar": "تختلف بصمة SHA-256 للدليل عن أول قيمة مسجلة له"},
 }

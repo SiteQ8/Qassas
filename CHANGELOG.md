@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The Arabic of the whole course, the glossary, the register and the reports is rewritten in plainer sentences, with
+  commas, without diacritics and with the terms of the book: digital investigation, order of volatility, file carving.
+- A calmer page: plain links, squared buttons, a menu on phones, and hours counted the way Arabic counts them.
+- An About page that says what Qassas adds to the book Cybersecurity in the Gulf, a note on the first visit and a tour.
+
 ## 1.0.0 (2026-10-11)
 
 First release.

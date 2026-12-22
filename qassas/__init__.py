@@ -1,4 +1,4 @@
-"""Qassas: open digital forensics education for Kuwait and the Gulf.
+"""Qassas: digital forensics education for Kuwait and the Gulf.
 
 A zero dependency toolkit that teaches the examiner's craft on synthetic
 evidence: hashing and manifests, a hash chained custody log, file signatures,

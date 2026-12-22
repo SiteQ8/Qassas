@@ -10,6 +10,7 @@ const errors = [];
 for (const lang of ['ar', 'en']) {
   for (const [w, h, tag] of [[1440, 900, 'd'], [390, 844, 'm']]) {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+    await page.addInitScript(() => localStorage.setItem('qassas-notice', '1'));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`${lang} ${tag} ${m.text()}`); });
     page.on('pageerror', (e) => errors.push(`${lang} ${tag} ${e.message}`));
     for (const r of routes) {
