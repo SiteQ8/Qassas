@@ -1,21 +1,16 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Qassas">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Qassas | قصاص
 
-# Qassas | قصاص
+<!-- film -->
+![Ten seconds of Qassas: a question of the case asks where a deleted photo was taken, the lab reads the place from inside it, and the answer is marked correct](docs/about/flow-en.gif)
+
+Learn digital forensics on a complete case.
+
+**[Open it](https://qassas.3li.info/)** | [How it works](https://qassas.3li.info/about/en/) | [بالعربية](#العربية)
+<!-- /film -->
 
 Qassas is a course in digital forensics and incident response for Kuwait and the Gulf, in Arabic and English, with
 labs that run in the browser, a practice case and a toolkit in Python. It is named after the *qassas al-athar*, the
 trackers of Kuwait and Arabia who read a single footprint and knew who had passed, how fast and how long ago.
-
-The site is https://qassas.3li.info/ and the Arabic part of this page is [below](#العربية).
-
-![The front page of Qassas](docs/about/shot-en.webp)
 
 - **15 modules**, about 38 hours, from first principles to the expert report. Each has a lesson, steps, common
   mistakes, a note on Kuwaiti law and a quiz.
@@ -94,7 +89,7 @@ qassas/            the toolkit and its data: lessons, glossary, law, tools, sign
 site/              site text and lab definitions
 docs/              the website served by GitHub Pages
 scripts/           build_site.py, check_lang.py, preflight.py
-tools/explainer/   script, frames, narration and the builder for the explainer video
+tools/explainer/   script, narration, and what draws the frames and builds the explainer video
 tests/, test/      Python tests, browser parity tests and the browser test suite
 ```
 
@@ -118,11 +113,17 @@ python3 scripts/preflight.py
 
 ## العربية
 
+<!-- film-ar -->
+![عشر ثوان من قصاص، سؤال من القضية عن مكان صورة محذوفة، يقرأ المختبر موقعها من داخلها ثم تظهر الإجابة صحيحة](docs/about/flow.gif)
+
+تعلم التحقيق الرقمي على قضية كاملة، خطوة خطوة.
+
+**[افتحها](https://qassas.3li.info/)** | [شرحها](https://qassas.3li.info/about/)
+<!-- /film-ar -->
+
 قصاص دورة في التحقيق الرقمي والاستجابة للحوادث، مكتوبة للكويت والخليج العربي بالعربية والإنجليزية، ومعها مختبرات تعمل في المتصفح وقضية تدريبية ومجموعة أدوات بلغة Python.
 
 واسمه من قصاصي الأثر في الكويت والجزيرة العربية، الذين كانوا يقرؤون أثر القدم الواحدة فيعرفون من مر وبأي سرعة ومنذ متى.
-
-![الصفحة الأولى في موقع قصاص](docs/about/shot-ar.webp)
 
 - **خمس عشرة وحدة** في نحو 38 ساعة، من المبادئ الأولى إلى تقرير الخبير، وفي كل وحدة درس وخطوات وأخطاء شائعة وملاحظة عن القانون الكويتي واختبار قصير
 - **قضية تدريبية** على أدلة مصطنعة، فيها رسالة تصيد ومناقصة مسربة وصباح كامل من السجلات والاختصارات وسجل التصفح وحركة الشبكة، ومعها اثنا عشر سؤالا تصحح إجاباتها بالبصمات
@@ -150,41 +151,25 @@ qassas report qassas-case-01 --lang ar --out report-ar.md
 </div>
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Qassas is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Chapter 19 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), asks for a chain of custody from the first hour, because the decision to prosecute comes later. Qassas puts that log in your hands and lets you try to change a line.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Each law and reporting deadline in the Qassas register carries its source, so when one changes in a Gulf state the book is corrected from the new text. It adds:
-
-- A register of 35 laws, rulings and standards on digital evidence and breach reporting, each with its source (chapter 4, Laws, Regulations, and Standards)
-- A hash-chained custody log the reader can break, to see how an edit gives itself away (chapter 7, Cryptography and Trust Infrastructure)
-- A full case on synthetic evidence for the reader to solve step by step, from the phishing email to the report (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://qassas.3li.info/about/en/) shows where each of these lands in the book.
+Qassas is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-قصاص دورة في التحقيق الرقمي للطلاب والمحللين الجدد وفرق التقنية في الكويت والخليج العربي، فيها مختبرات وقضية تدريبية ومجموعة أدوات.
+في فصل الاستجابة للحوادث والتحقيق الرقمي من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) أن سلسلة الحيازة تسجل كل من لمس الدليل ومتى ولماذا، وفي قصاص تمسك هذا السجل بيدك وتحاول أن تغير فيه سطرا.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-لكل قانون ومهلة إبلاغ في سجل قصاص مصدره، فإذا تغير شيء منها في دولة خليجية عدلت فقرات الكتاب على النص الجديد.
-
-- سجل فيه 35 قانونا وحكما ومعيارا عن الدليل الرقمي والإبلاغ عن الاختراق، ولكل منها مصدره (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- سجل حيازة مسلسل بالبصمات يكسره القارئ بنفسه ليرى كيف ينكشف التعديل (الفصل 5، التشفير)
-- قضية كاملة على أدلة مصطنعة يحلها القارئ خطوة خطوة، من رسالة التصيد إلى التقرير (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://qassas.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+قصاص من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

@@ -5,12 +5,13 @@ Inputs (all in this folder):
   script.json      the authored narration, split into scenes and caption cues
   words.json       the time of each word in the narration, used only for timing
   narration/*.mp3  the narration takes (Arabic and English)
-  frames/*         one illustration per scene, plus an optional motion clip
+  frames/*         the pictures that frames.mjs draws: one for each cue of a
+                   scene, or one moving picture for the whole scene
 
 Outputs (in docs/media/explainer):
   qassas-explainer-ar.mp4 / -en.mp4   1920x1080 H.264 with AAC narration
   qassas-explainer-ar.vtt / -en.vtt   captions taken from the authored text
-  poster.jpg                          the first frame, for the video element
+  poster.jpg                          the timeline, for the video element
 
 Caption wording always comes from script.json. words.json only says when each
 cue starts: every start is anchored to the word that best matches the cue's
@@ -36,6 +37,10 @@ W, H, FPS = 1920, 1080, 24
 XFADE = 0.4
 TAIL = 1.6  # seconds the last scene holds after the narration ends
 LEAD = 0.18  # a cut lands this long before the first word of its sentence
+GROUND = "0xeae9e5"  # the ground of the pictures: the film opens from it and closes into it
+# The pictures are RGB, the film is BT.709: convert with exact rounding, or white comes out tinted.
+EXACT = "flags=lanczos+accurate_rnd+full_chroma_int+full_chroma_inp"
+BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 
 DIACRITICS = re.compile(r"[ً-ْٰـ]")
 
@@ -98,36 +103,31 @@ def build_captions(lang, script, words, audio_len):
         start = times[k]
         end = times[k + 1] - 0.05 if k + 1 < len(cues) else audio_len
         lines += [str(k + 1), vtt_time(start) + " --> " + vtt_time(end), cue, ""]
-    scene_starts = []
+    shots = []  # what is on the screen, and from when: a new picture comes with its own cue
     for k, i in enumerate(scene_of_cue):
-        if len(scene_starts) == i:
-            scene_starts.append(times[k])
-    return "\n".join(lines), scene_starts
+        scene, nth = script["scenes"][i], k - scene_of_cue.index(i)
+        name = scene.get("clip") or scene["frames"][nth] + ".png"
+        if not shots or shots[-1][0] != name:
+            shots.append((name, times[k]))
+    return "\n".join(lines), shots
 
 
-def render(lang, script, scene_starts, audio, audio_len, out_path, tmp):
+def render(lang, shots, audio, audio_len, out_path, tmp):
     total = audio_len + TAIL
-    bounds = scene_starts + [total]
+    bounds = [start for _, start in shots] + [total]
     segs = []
-    for i, scene in enumerate(script["scenes"]):
-        dur = bounds[i + 1] - bounds[i] + (XFADE if i + 1 < len(script["scenes"]) else 0)
+    for i, (name, _) in enumerate(shots):
+        dur = bounds[i + 1] - bounds[i] + (XFADE if i + 1 < len(shots) else 0)
         seg = os.path.join(tmp, "%s-%02d.mp4" % (lang, i))
-        frame = os.path.join(HERE, "frames", scene["frame"] + ".png")
-        frames = int(round(dur * FPS))
-        # A slow push in on every still: 4 percent over the scene, centred.
-        zoom = ("scale=%d:%d:flags=lanczos,zoompan=z='1+0.04*on/%d':x='iw/2-(iw/zoom/2)':"
-                "y='ih/2-(ih/zoom/2)':d=%d:s=%dx%d:fps=%d" % (W * 2, H * 2, frames, frames, W, H, FPS))
-        if scene.get("clip"):
-            clip = os.path.join(HERE, "frames", scene["clip"])
-            clip_len = duration(clip)
-            hold = max(0.0, dur - clip_len)
-            vf = ("[0:v]scale=%d:%d:flags=lanczos,fps=%d,setsar=1[a];"
-                  "[a]tpad=stop_mode=clone:stop_duration=%.3f,trim=duration=%.3f[v]" % (W, H, FPS, hold, dur))
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", clip, "-filter_complex", vf, "-map", "[v]"]
+        source = os.path.join(HERE, "frames", name)
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+        if name.endswith(".mp4"):
+            hold = max(0.0, dur - duration(source))
+            cmd += ["-i", source, "-vf", "fps=%d,setsar=1,tpad=stop_mode=clone:stop_duration=%.3f" % (FPS, hold), "-t", "%.3f" % dur]
         else:
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", frame,
-                   "-vf", zoom + ",setsar=1", "-frames:v", str(frames)]
-        cmd += ["-an", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", seg]
+            cmd += ["-loop", "1", "-framerate", str(FPS), "-i", source, "-frames:v", str(int(round(dur * FPS))),
+                    "-vf", "scale=%d:%d:out_color_matrix=bt709:out_range=tv:%s,format=yuv420p,setsar=1" % (W, H, EXACT)]
+        cmd += ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "10", *BT709, seg]
         subprocess.check_call(cmd)
         segs.append((seg, dur))
 
@@ -139,12 +139,12 @@ def render(lang, script, scene_starts, audio, audio_len, out_path, tmp):
         label = "v%d" % i
         filt.append("[%s][%d:v]xfade=transition=fade:duration=%.2f:offset=%.3f[%s]" % (last, i, XFADE, offset, label))
         last = label
-    filt.append("[%s]fade=t=in:st=0:d=0.5,fade=t=out:st=%.3f:d=0.8,format=yuv420p[vout]" % (last, total - 0.8))
+    filt.append("[%s]fade=t=in:st=0:d=0.5:color=%s,fade=t=out:st=%.3f:d=0.8:color=%s,format=yuv420p[vout]" % (last, GROUND, total - 0.8, GROUND))
     n = len(segs)
     filt.append("[%d:a]loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur=%.3f[aout]" % (n, total))
     cmd = (["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-i", audio, "-filter_complex", ";".join(filt),
            "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "slow", "-crf", "23",
-           "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+           "-profile:v", "high", "-pix_fmt", "yuv420p", *BT709, "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
            "-movflags", "+faststart", "-t", "%.3f" % total, out_path])
     subprocess.check_call(cmd)
 
@@ -159,7 +159,7 @@ def main():
     for lang, take in (("ar", "ar-2"), ("en", "en-2")):
         audio = os.path.join(HERE, "narration", lang + ".mp3")
         audio_len = duration(audio)
-        vtt, scene_starts = build_captions(lang, script, words[take], audio_len)
+        vtt, shots = build_captions(lang, script, words[take], audio_len)
         vtt_path = os.path.join(OUT, "qassas-explainer-%s.vtt" % lang)
         if check:
             current = open(vtt_path, encoding="utf-8").read() if os.path.exists(vtt_path) else ""
@@ -170,14 +170,14 @@ def main():
             fh.write(vtt)
         if captions:
             continue
-        print(lang, "scene starts", [round(t, 2) for t in scene_starts])
+        print(lang, "pictures", [(name, round(t, 2)) for name, t in shots])
         with tempfile.TemporaryDirectory() as tmp:
-            render(lang, script, scene_starts, audio, audio_len,
+            render(lang, shots, audio, audio_len,
                    os.path.join(OUT, "qassas-explainer-%s.mp4" % lang), tmp)
     if not check and not captions:
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i",
-                               os.path.join(HERE, "frames", "02-tracker.png"),
-                               "-vf", "scale=1280:-2:flags=lanczos", "-q:v", "4", os.path.join(OUT, "poster.jpg")])
+                               os.path.join(HERE, "frames", "06-timeline.png"),
+                               "-vf", "scale=1280:-2:" + EXACT, "-q:v", "3", os.path.join(OUT, "poster.jpg")])
     if problems:
         print("\n".join(problems))
         sys.exit(1)

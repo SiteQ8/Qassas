@@ -57,13 +57,6 @@
   {"id": "09-archive-ledgers", "caption": {"en": "Logs and the registry remember", "ar": "السجلات تتذكر"}},
   {"id": "10-network-beacon", "caption": {"en": "A signal at a steady beat", "ar": "إشارة بإيقاع ثابت"}},
   {"id": "11-mobile-bench", "caption": {"en": "A phone on the examiner's bench", "ar": "هاتف على طاولة الفاحص"}},
-  {"id": "12-malware-tracks", "caption": {"en": "Small tracks that can still be read", "ar": "آثار صغيرة يمكن قراءتها"}},
-  {"id": "poster-01-traces", "caption": {"en": "Every action leaves a trace", "ar": "كل فعل يترك أثرا"}},
-  {"id": "poster-02-tracker", "caption": {"en": "The tracker's method", "ar": "منهج القصاص"}},
-  {"id": "poster-03-imaging", "caption": {"en": "Preservation and imaging", "ar": "الحفظ والتصوير الجنائي"}},
-  {"id": "poster-04-hash", "caption": {"en": "One bit changes the fingerprint", "ar": "بت واحد يغير البصمة"}},
-  {"id": "poster-05-custody", "caption": {"en": "The chain of custody", "ar": "سلسلة الحيازة"}},
-  {"id": "poster-06-timeline", "caption": {"en": "One timeline for every source", "ar": "خط زمني واحد لكل المصادر"}},
-  {"id": "poster-07-report", "caption": {"en": "A report a court can follow", "ar": "تقرير تتابعه المحكمة"}}
+  {"id": "12-malware-tracks", "caption": {"en": "Small tracks that can still be read", "ar": "آثار صغيرة يمكن قراءتها"}}
  ]
 }

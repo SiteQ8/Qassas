@@ -7,7 +7,10 @@
 - A calmer page: plain links, squared buttons, a menu on phones, and hours counted the way Arabic counts them.
 - Phones: commands break between words, photo details are stacked and the case timeline is drawn for a narrow screen.
   In Arabic lines document numbers, bytes and signs keep their order.
-- An About page that says what Qassas adds to the book Cybersecurity in the Gulf, a note on the first visit and a tour.
+- The site in stone, blue and brass, light and dark. The pictures of the explainer are drawn from the practice case, and
+  each one changes with its sentence.
+- A page on how it works that puts the morning of the case on one scale of time, each mark at its own minute, with a
+  ten second film of a question being answered. The film opens the README too. A note on the first visit and a tour.
 - The hint of a question also opens the lab that answers it, and each lab lists the questions it answers, so the case
   can be worked on a phone. An answer is kept as it is typed.
 

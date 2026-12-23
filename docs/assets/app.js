@@ -42,17 +42,6 @@ const byId = (list, id) => list.find((x) => x.id === id);
 const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const link = (href, text, cls = '') => `<a href="${href}"${cls ? ` class="${cls}"` : ''}>${text}</a>`;
 
-function trail(n, cls = '') {
-  // Footprints as plain geometry: pairs of offset ovals, the signature mark of the site.
-  let marks = '';
-  for (let i = 0; i < n; i++) {
-    const x = 14 + i * 26;
-    const y = i % 2 ? 9 : 21;
-    marks += `<ellipse cx="${x}" cy="${y}" rx="5" ry="8" transform="rotate(${i % 2 ? 12 : -12} ${x} ${y})" style="--i:${i}"/>`;
-  }
-  return `<svg class="trail ${cls}" viewBox="0 0 ${n * 26 + 10} 32" aria-hidden="true">${marks}</svg>`;
-}
-
 // ---------------------------------------------------------------- chrome
 
 function applyChrome() {
@@ -94,7 +83,6 @@ function home() {
         ${link('#/learn', t('hero.start'), 'btn primary')}
         ${link('#/case', t('hero.case'), 'btn ghost')}
       </div>
-      ${trail(12, 'hero-trail')}
     </div>
   </section>
 
@@ -211,7 +199,6 @@ function moduleView(id) {
   const lab = m.lab ? byId(d.labs, m.lab) : null;
   return `<article class="module">
     <header class="module-head">
-      <picture>${img(m.image, false, '')}</picture>
       <div class="wrap">
         <p class="crumbs">${link('#/learn', t('learn.title'))} <span aria-hidden="true">/</span> ${t('learn.module', { n: num(m.n) })}</p>
         <h1>${esc(L(m.title))}</h1>

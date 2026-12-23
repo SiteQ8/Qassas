@@ -13,8 +13,8 @@ Credit "Qassas, Ali AlEnezi" with a link to https://qassas.3li.info when you reu
 ## The images, the video and its captions
 
 The scenes in `docs/media/scenes`, the frames in `tools/explainer/frames`, the explainer and its narration in Arabic
-and English were made for this project. `tools/explainer/build.py` puts both explainer videos together and writes
-their captions from `tools/explainer/script.json`.
+and English were made for this project. `tools/explainer/frames.mjs` draws the frames from the practice case, and
+`tools/explainer/build.py` puts both explainer videos together and writes their captions from `tools/explainer/script.json`.
 
 ## Practice evidence
 
@@ -30,8 +30,8 @@ recorded in the changelog. Check the official gazette before relying on any prov
 
 ## Fonts
 
-Alexandria, Readex Pro and JetBrains Mono are used under the SIL Open Font License 1.1,
-see [docs/fonts/OFL.txt](docs/fonts/OFL.txt).
+Instrument Sans, Noto Kufi Arabic and JetBrains Mono are used under the SIL Open Font License 1.1,
+see [docs/fonts/OFL.txt](docs/fonts/OFL.txt) and [docs/about/fonts/OFL.txt](docs/about/fonts/OFL.txt).
 
 ## Third party tools
 
