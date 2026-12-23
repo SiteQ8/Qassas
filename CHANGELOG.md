@@ -13,6 +13,8 @@
   ten second film of a question being answered. The film opens the README too. A note on the first visit and a tour.
 - The hint of a question also opens the lab that answers it, and each lab lists the questions it answers, so the case
   can be worked on a phone. An answer is kept as it is typed.
+- Law No. 20 of 2014 took effect when its executive regulation was approved, as Article 46 says. The register had it on
+  the day of publication.
 
 ## 1.0.0 (2026-10-11)
 
